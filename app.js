@@ -273,44 +273,218 @@
   }
 
   /* -----------------------------------------------------------------------
-     7. Quiet live GitHub star hydration (cached 15 min, static HTML fallback)
+     7. Automatic GitHub Releases live sync (15-min sessionStorage cache)
+        Updates version badges, direct download links, file sizes, release
+        dates, and What's New text whenever a new GitHub Release ships.
+        Static HTML remains as instant fallback when offline or rate-limited.
      ----------------------------------------------------------------------- */
-  const starNodes = document.querySelectorAll('[data-repo-stars]');
-  if (starNodes.length) {
-    const CACHE_KEY = 'venomasa-gh-stars-v1';
-    const applyStars = (map) => {
-      starNodes.forEach((el) => {
-        const repo = el.getAttribute('data-repo-stars');
-        if (repo && typeof map[repo] === 'number' && map[repo] > 0) {
-          const fmt = el.getAttribute('data-star-format') || 'full';
-          const n = map[repo];
-          el.textContent = fmt === 'compact' ? `★ ${n}` : `${n} ${n === 1 ? 'Star' : 'Stars'}`;
-        }
-      });
-    };
+  const REL_TTL = 15 * 60 * 1000;
+  const relCacheKey = (repo) => `venomasa-rel-v1:${repo}`;
+  const inFlight = new Map();
 
+  function formatBytes(bytes) {
+    if (typeof bytes !== 'number' || !Number.isFinite(bytes) || bytes <= 0) return '';
+    if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+    return `${Math.round(bytes / 1024)} KB`;
+  }
+
+  function formatReleaseDate(iso) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '';
+    return new Intl.DateTimeFormat('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+    }).format(d);
+  }
+
+  function isSafeGitHubDownload(url) {
+    return typeof url === 'string' && /^https:\/\/github\.com\/Venomasa\/[^/]+\/releases\//i.test(url);
+  }
+
+  function pickReleaseAssets(assets) {
+    if (!Array.isArray(assets) || !assets.length) return { primary: null, secondary: null };
+    const valid = assets.filter((a) => a && isSafeGitHubDownload(a.browser_download_url));
+    if (!valid.length) return { primary: null, secondary: null };
+
+    const primary =
+      valid.find((a) => /setup.*\.exe$/i.test(a.name)) ||
+      valid.find((a) => /\.apk$/i.test(a.name)) ||
+      valid.find((a) => /\.exe$/i.test(a.name) && !/portable/i.test(a.name)) ||
+      valid.find((a) => /\.exe$/i.test(a.name)) ||
+      valid[0];
+
+    const secondary =
+      valid.find((a) => a !== primary && /portable/i.test(a.name)) ||
+      valid.find((a) => a !== primary && /\.zip$/i.test(a.name)) ||
+      valid.find((a) => a !== primary && /\.exe$/i.test(a.name)) ||
+      null;
+
+    return { primary, secondary };
+  }
+
+  function summarizeReleaseNotes(release) {
+    const title = (release.name || '').trim();
+    const raw = (release.body || '').replace(/\r\n/g, '\n');
+    const cleanLines = raw
+      .split('\n')
+      .map((line) =>
+        line
+          .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+          .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+          .replace(/<[^>]+>/g, '')
+          .replace(/^[\s#>*\-+]+/, '')
+          .replace(/[*_`~]/g, '')
+          .replace(/\u2014/g, ':')
+          .trim()
+      )
+      .filter((line) => line.length > 14 && !/^https?:\/\//i.test(line));
+
+    if (cleanLines.length) {
+      const joined = cleanLines.slice(0, 3).join(' ');
+      return joined.length > 260 ? `${joined.slice(0, 257).trim()}...` : joined;
+    }
+    if (title && title !== release.tag_name) {
+      return title.replace(/\u2014/g, ':');
+    }
+    return '';
+  }
+
+  function fetchLatestRelease(repo) {
+    if (!repo) return Promise.resolve(null);
     try {
-      const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
-      if (cached && Date.now() - cached.ts < 15 * 60 * 1000 && cached.stars) {
-        applyStars(cached.stars);
-      } else {
-        fetch('https://api.github.com/users/Venomasa/repos?per_page=30', {
-          headers: { Accept: 'application/vnd.github+json' },
-        })
-          .then((res) => (res.ok ? res.json() : null))
-          .then((repos) => {
-            if (!Array.isArray(repos)) return;
-            const stars = {};
-            repos.forEach((r) => {
-              if (r && r.name) stars[r.name] = r.stargazers_count || 0;
-            });
-            try {
-              sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), stars }));
-            } catch { /* ignore */ }
-            applyStars(stars);
-          })
-          .catch(() => { /* static fallback already rendered */ });
+      const cached = JSON.parse(sessionStorage.getItem(relCacheKey(repo)) || 'null');
+      if (cached && Date.now() - cached.ts < REL_TTL) {
+        return Promise.resolve(cached.data);
       }
     } catch { /* ignore */ }
+
+    if (inFlight.has(repo)) return inFlight.get(repo);
+
+    const p = fetch(`https://api.github.com/repos/Venomasa/${encodeURIComponent(repo)}/releases/latest`, {
+      headers: { Accept: 'application/vnd.github+json' },
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((rel) => {
+        const data = rel && rel.tag_name
+          ? {
+              tag: rel.tag_name,
+              name: rel.name || '',
+              body: rel.body || '',
+              publishedAt: rel.published_at || '',
+              htmlUrl: rel.html_url || '',
+              assets: Array.isArray(rel.assets)
+                ? rel.assets.map((a) => ({
+                    name: a.name,
+                    size: a.size,
+                    browser_download_url: a.browser_download_url,
+                  }))
+                : [],
+            }
+          : null;
+        try {
+          sessionStorage.setItem(relCacheKey(repo), JSON.stringify({ ts: Date.now(), data }));
+        } catch { /* ignore */ }
+        return data;
+      })
+      .catch(() => null);
+
+    inFlight.set(repo, p);
+    return p;
+  }
+
+  /* Hydrate store detail page for <body data-release-repo="..."> */
+  const activeRepo = document.body.getAttribute('data-release-repo');
+  if (activeRepo) {
+    fetchLatestRelease(activeRepo).then((rel) => {
+      if (!rel || !rel.tag) return;
+      const tag = rel.tag;
+      const plainVer = tag.replace(/^v/i, '');
+      const dateStr = formatReleaseDate(rel.publishedAt);
+      const { primary, secondary } = pickReleaseAssets(rel.assets);
+      const primarySize = primary ? formatBytes(primary.size) : '';
+      const secondarySize = secondary ? formatBytes(secondary.size) : '';
+
+      document.querySelectorAll('[data-rel-version]').forEach((el) => {
+        el.textContent = tag;
+      });
+      document.querySelectorAll('[data-rel-version-plain]').forEach((el) => {
+        el.textContent = plainVer;
+      });
+      if (dateStr) {
+        document.querySelectorAll('[data-rel-date]').forEach((el) => {
+          el.textContent = dateStr;
+        });
+      }
+      if (primarySize) {
+        document.querySelectorAll('[data-rel-size="primary"]').forEach((el) => {
+          const prefix = el.getAttribute('data-size-prefix') || '';
+          const suffix = el.getAttribute('data-size-suffix') || '';
+          el.textContent = `${prefix}${primarySize}${suffix}`;
+        });
+      }
+      if (secondarySize) {
+        document.querySelectorAll('[data-rel-size="secondary"]').forEach((el) => {
+          el.textContent = secondarySize;
+        });
+      }
+
+      if (primary) {
+        document.querySelectorAll('[data-rel-download="primary"]').forEach((a) => {
+          a.href = primary.browser_download_url;
+          const label = a.querySelector('[data-rel-btn-label]');
+          const prefix = a.getAttribute('data-label-prefix');
+          if (label && prefix) {
+            label.textContent = primarySize ? `${prefix} (${primarySize})` : `${prefix} ${tag}`;
+          }
+        });
+      }
+
+      if (secondary) {
+        document.querySelectorAll('[data-rel-download="secondary"]').forEach((a) => {
+          a.href = secondary.browser_download_url;
+        });
+      }
+
+      document.querySelectorAll('[data-rel-meta]').forEach((el) => {
+        const suffix = el.getAttribute('data-meta-suffix') || '';
+        el.textContent = suffix ? `${tag} \u00B7 ${suffix}` : tag;
+      });
+
+      document.querySelectorAll('[data-rel-whats-new-ver]').forEach((el) => {
+        el.textContent = dateStr ? `Release ${tag} \u00B7 ${dateStr}` : `Release ${tag}`;
+      });
+
+      const summary = summarizeReleaseNotes(rel);
+      if (summary) {
+        document.querySelectorAll('[data-rel-whats-new-body]').forEach((el) => {
+          el.textContent = summary;
+        });
+      }
+    });
+  }
+
+  /* Hydrate compact version tags across cards, archive, and sidebar links */
+  const versionNodes = Array.from(document.querySelectorAll('[data-repo-latest-ver]'));
+  if (versionNodes.length) {
+    const repos = Array.from(new Set(versionNodes.map((el) => el.getAttribute('data-repo-latest-ver')).filter(Boolean)));
+    repos.forEach((repo) => {
+      fetchLatestRelease(repo).then((rel) => {
+        if (!rel || !rel.tag) return;
+        const { primary } = pickReleaseAssets(rel.assets);
+        const sizeStr = primary ? formatBytes(primary.size) : '';
+        versionNodes
+          .filter((el) => el.getAttribute('data-repo-latest-ver') === repo)
+          .forEach((el) => {
+            const tpl = el.getAttribute('data-ver-template');
+            if (tpl) {
+              el.textContent = tpl.replace('{ver}', rel.tag).replace('{size}', sizeStr || '');
+            } else {
+              el.textContent = rel.tag;
+            }
+          });
+      });
+    });
   }
 })();

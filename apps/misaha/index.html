@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="/styles.css">
 </head>
-<body style="--app-accent: #b83c1c; --app-accent-ink: #f7f2e8;">
+<body data-release-repo="misaha" style="--app-accent: #b83c1c; --app-accent-ink: #f7f2e8;">
   <div class="paper-grain" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -77,11 +77,11 @@
       </div>
 
       <div class="store-actions">
-        <a class="btn-download" href="https://github.com/Venomasa/misaha/releases/download/v1.5.0/misaha.apk">
+        <a class="btn-download" data-rel-download="primary" data-label-prefix="Download APK" href="https://github.com/Venomasa/misaha/releases/latest/download/misaha.apk">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true">
             <path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/>
           </svg>
-          <span>Download APK (193 KB)</span>
+          <span data-rel-btn-label>Download APK (193 KB)</span>
         </a>
         <div class="store-secondary-row">
           <a class="btn-secondary" href="https://github.com/Venomasa/misaha/releases" target="_blank" rel="noopener noreferrer">
@@ -94,18 +94,18 @@
             </svg>
           </a>
         </div>
-        <span class="download-meta">v1.5.0 &middot; Android Direct Install &middot; Zero Data</span>
+        <span class="download-meta" data-rel-meta data-meta-suffix="Android Direct Install · Zero Data">v1.5.0 &middot; Android Direct Install &middot; Zero Data</span>
       </div>
     </section>
 
     <div class="store-stats" role="list" aria-label="App specifications">
       <div class="store-stat-cell" role="listitem">
         <span class="store-stat-label">Version</span>
-        <span class="store-stat-value">v1.5.0</span>
+        <span class="store-stat-value" data-rel-version>v1.5.0</span>
       </div>
       <div class="store-stat-cell" role="listitem">
         <span class="store-stat-label">APK Size</span>
-        <span class="store-stat-value">193 KB</span>
+        <span class="store-stat-value" data-rel-size="primary">193 KB</span>
       </div>
       <div class="store-stat-cell" role="listitem">
         <span class="store-stat-label">Platform</span>
@@ -166,8 +166,8 @@
         <section class="store-block">
           <h2 class="store-section-title">What's new</h2>
           <div class="whats-new-box">
-            <div class="whats-new-ver">Release v1.5.0 &middot; Nov 3, 2026</div>
-            <p class="store-prose" style="font-size:1.05rem;margin-top:0.45rem;">Added full CAD drawing mode, locked edge-length geometry solver, and comprehensive geometric controls across the interactive canvas.</p>
+            <div class="whats-new-ver" data-rel-whats-new-ver>Release v1.5.0 &middot; Nov 3, 2026</div>
+            <p class="store-prose" data-rel-whats-new-body style="font-size:1.05rem;margin-top:0.45rem;">Added full CAD drawing mode, locked edge-length geometry solver, and comprehensive geometric controls across the interactive canvas.</p>
           </div>
         </section>
       </div>
@@ -176,9 +176,9 @@
         <div class="info-panel">
           <div class="info-panel-head">App Info</div>
           <dl class="info-rows">
-            <div class="info-row"><dt>Version</dt><dd>1.5.0</dd></div>
-            <div class="info-row"><dt>Updated</dt><dd>Nov 3, 2026</dd></div>
-            <div class="info-row"><dt>Package</dt><dd>misaha.apk (193 KB)</dd></div>
+            <div class="info-row"><dt>Version</dt><dd data-rel-version-plain>1.5.0</dd></div>
+            <div class="info-row"><dt>Updated</dt><dd data-rel-date>Nov 3, 2026</dd></div>
+            <div class="info-row"><dt>Package</dt><dd data-rel-size="primary" data-size-prefix="misaha.apk (" data-size-suffix=")">misaha.apk (193 KB)</dd></div>
             <div class="info-row"><dt>Offline</dt><dd>100% Zero Data</dd></div>
             <div class="info-row"><dt>License</dt><dd>MIT</dd></div>
           </dl>
@@ -191,21 +191,21 @@
               <img src="/assets/apps/biometric-excel-exporter/icon.svg" width="34" height="34" alt="">
               <div>
                 <div class="other-app-name">BiometricExcelExporter</div>
-                <div class="other-app-meta">Windows &middot; v1.0.0</div>
+                <div class="other-app-meta" data-repo-latest-ver="BiometricExcelExporter" data-ver-template="Windows · {ver}">Windows &middot; v1.0.0</div>
               </div>
             </a>
             <a class="other-app-link" href="/apps/wallpaper-studio/">
               <img src="/assets/apps/wallpaper-studio/icon.png" width="34" height="34" alt="">
               <div>
                 <div class="other-app-name">WallpaperStudio</div>
-                <div class="other-app-meta">Windows &middot; v0.3.7</div>
+                <div class="other-app-meta" data-repo-latest-ver="WallpaperStudio" data-ver-template="Windows · {ver}">Windows &middot; v0.3.7</div>
               </div>
             </a>
             <a class="other-app-link" href="/apps/league-of-customs/">
               <img src="/assets/apps/league-of-customs/icon.png" width="34" height="34" alt="">
               <div>
                 <div class="other-app-name">League of Customs</div>
-                <div class="other-app-meta">Windows &middot; v0.7.1</div>
+                <div class="other-app-meta" data-repo-latest-ver="League-of-Customs" data-ver-template="Windows · {ver}">Windows &middot; v0.7.1</div>
               </div>
             </a>
           </div>
