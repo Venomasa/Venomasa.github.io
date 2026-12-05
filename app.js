@@ -1,6 +1,12 @@
 (() => {
   'use strict';
 
+  /* Strip trailing /index.html from address bar if visited directly */
+  if (window.location.pathname.endsWith('/index.html')) {
+    const clean = window.location.pathname.slice(0, -10) || '/';
+    window.history.replaceState(null, '', clean + window.location.search + window.location.hash);
+  }
+
   /* -----------------------------------------------------------------------
      1. Two-state color-scheme toggle (system default <-> opposite override)
      ----------------------------------------------------------------------- */
