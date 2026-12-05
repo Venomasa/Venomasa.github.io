@@ -12,8 +12,8 @@
       }
     } catch {}
   </script>
-  <title>Work / Venomasa</title>
-  <meta name="description" content="Complete workshop archive of desktop apps, offline web tools, and game utilities built by Venomasa.">
+  <title>Apps / Venomasa</title>
+  <meta name="description" content="Downloadable desktop apps, offline Android utilities, and game companions built by Venomasa.">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +33,7 @@
       </a>
 
       <nav class="site-nav" aria-label="Primary">
-        <a class="nav-link" href="/work/" aria-current="page">Work</a>
+        <a class="nav-link" href="/work/" aria-current="page">Apps</a>
         <a class="nav-link" href="https://github.com/Venomasa" target="_blank" rel="noopener noreferrer">
           GitHub
           <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
@@ -63,44 +63,44 @@
 
   <main id="main" class="page-shell">
     <section class="archive-hero">
-      <h1 class="archive-title">Workshop.</h1>
-      <p class="archive-lead">Every tool here started with a real itch: a fingerprint scanner with clunky software, a disappearing lock-screen photo, or a five-man custom lobby that needed fair teams.</p>
+      <h1 class="archive-title">Apps.</h1>
+      <p class="archive-lead">Pick any app to inspect live screenshots, release notes, and grab a direct installer or APK.</p>
     </section>
 
     <div class="filter-bar">
-      <div class="filter-group" role="group" aria-label="Filter projects by category">
+      <div class="filter-group" role="group" aria-label="Filter apps by platform">
         <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
         <button type="button" class="filter-btn" data-filter="desktop" aria-pressed="false">Desktop</button>
-        <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
+        <button type="button" class="filter-btn" data-filter="android" aria-pressed="false">Android</button>
         <button type="button" class="filter-btn" data-filter="game" aria-pressed="false">Game</button>
       </div>
-      <span class="archive-count" data-archive-count aria-live="polite">Showing 6 of 6 builds</span>
+      <span class="archive-count" data-archive-count aria-live="polite">Showing 4 of 4 apps</span>
     </div>
 
     <div class="archive-grid">
       <article class="archive-card" data-category="desktop">
         <div>
           <div class="archive-card-head">
-            <div style="display:flex;align-items:flex-start;gap:0.75rem;">
-              <span class="archive-swatch" style="background:#116e47;" aria-hidden="true"></span>
+            <div style="display:flex;align-items:center;gap:0.85rem;">
+              <img src="/assets/apps/biometric-excel-exporter/icon.svg" width="48" height="48" alt="" style="border:2px solid var(--ink);flex-shrink:0;">
               <h2 class="archive-card-title">
-                <a href="https://github.com/Venomasa/BiometricExcelExporter" target="_blank" rel="noopener noreferrer">BiometricExcelExporter</a>
+                <a href="/apps/biometric-excel-exporter/">BiometricExcelExporter</a>
               </h2>
             </div>
             <span class="stamp-badge">v1.0.0</span>
           </div>
-          <p class="archive-card-body" style="margin-top:0.85rem;">Standalone desktop utility for extracting attendance logs from ZKTeco fingerprint terminals without wrestling vendor software.</p>
-          <p class="archive-detail" style="margin-top:0.55rem;">Automatically scans the local subnet to locate devices over TCP, pulls raw punch records via pyzk, computes net work hours, and builds clean multi-sheet Arabic RTL Excel workbooks ready for payroll.</p>
+          <p class="archive-card-body" style="margin-top:0.9rem;">Standalone Windows desktop app for pulling attendance logs from ZKTeco fingerprint terminals and exporting formatted Arabic RTL Excel reports.</p>
+          <p class="archive-detail" style="margin-top:0.55rem;">Includes automatic local /24 subnet discovery, built-in mock testing mode, date range presets, and daily work-hour calculations across two print-ready sheets.</p>
         </div>
         <div class="archive-meta">
           <ul class="stack-list">
+            <li>Windows</li>
             <li>Python</li>
             <li>PyQt6</li>
-            <li>pyzk</li>
-            <li>openpyxl</li>
+            <li>ZKTeco</li>
           </ul>
-          <a class="repo-cta" href="https://github.com/Venomasa/BiometricExcelExporter" target="_blank" rel="noopener noreferrer">
-            <span>Inspect repo</span>
+          <a class="repo-cta" href="/apps/biometric-excel-exporter/">
+            <span>Open app page</span>
             <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
               <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
             </svg>
@@ -111,53 +111,25 @@
       <article class="archive-card" data-category="desktop">
         <div>
           <div class="archive-card-head">
-            <div style="display:flex;align-items:flex-start;gap:0.75rem;">
-              <span class="archive-swatch" style="background:#eab62b;" aria-hidden="true"></span>
+            <div style="display:flex;align-items:center;gap:0.85rem;">
+              <img src="/assets/apps/wallpaper-studio/icon.png" width="48" height="48" alt="" style="border:2px solid var(--ink);flex-shrink:0;">
               <h2 class="archive-card-title">
-                <a href="https://github.com/Venomasa/windows-spotlight-saver" target="_blank" rel="noopener noreferrer">windows-spotlight-saver</a>
+                <a href="/apps/wallpaper-studio/">WallpaperStudio</a>
               </h2>
             </div>
-            <span class="stamp-badge" data-repo-stars="windows-spotlight-saver">3 Stars</span>
+            <span class="stamp-badge">v0.3.7</span>
           </div>
-          <p class="archive-card-body" style="margin-top:0.85rem;">One-step saver for Windows Spotlight lock-screen and desktop wallpapers before Windows quietly rotates them away.</p>
-          <p class="archive-detail" style="margin-top:0.55rem;">Reads the active Spotlight asset cache directly on Windows 10/11, resolves the full-resolution image, and copies it straight onto your desktop with a readable filename.</p>
+          <p class="archive-card-body" style="margin-top:0.9rem;">Windows wallpaper manager built with Electron for organizing local folder albums, saving Spotlight shots, and running automatic slideshows.</p>
+          <p class="archive-detail" style="margin-top:0.55rem;">Ships as both a Windows Setup installer and a single-file portable executable with system tray controls and optional Unsplash discovery.</p>
         </div>
         <div class="archive-meta">
           <ul class="stack-list">
-            <li>Python</li>
-            <li>Windows 10/11</li>
-          </ul>
-          <a class="repo-cta" href="https://github.com/Venomasa/windows-spotlight-saver" target="_blank" rel="noopener noreferrer">
-            <span>Inspect repo</span>
-            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
-              <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
-            </svg>
-          </a>
-        </div>
-      </article>
-
-      <article class="archive-card" data-category="desktop">
-        <div>
-          <div class="archive-card-head">
-            <div style="display:flex;align-items:flex-start;gap:0.75rem;">
-              <span class="archive-swatch" style="background:#2450be;" aria-hidden="true"></span>
-              <h2 class="archive-card-title">
-                <a href="https://github.com/Venomasa/WallpaperStudio" target="_blank" rel="noopener noreferrer">WallpaperStudio</a>
-              </h2>
-            </div>
-            <span class="stamp-badge" data-repo-stars="WallpaperStudio">1 Star</span>
-          </div>
-          <p class="archive-card-body" style="margin-top:0.85rem;">Desktop wallpaper studio built on Electron for curating local collections and pulling fresh backgrounds on demand.</p>
-          <p class="archive-detail" style="margin-top:0.55rem;">Pairs a fast visual gallery with optional online wallpaper fetching and collection presets so switching desktop setups stays quick and offline-friendly.</p>
-        </div>
-        <div class="archive-meta">
-          <ul class="stack-list">
+            <li>Windows</li>
             <li>Electron</li>
-            <li>JavaScript</li>
-            <li>Node.js</li>
+            <li>71.2 MB</li>
           </ul>
-          <a class="repo-cta" href="https://github.com/Venomasa/WallpaperStudio" target="_blank" rel="noopener noreferrer">
-            <span>Inspect repo</span>
+          <a class="repo-cta" href="/apps/wallpaper-studio/">
+            <span>Open app page</span>
             <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
               <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
             </svg>
@@ -165,57 +137,28 @@
         </div>
       </article>
 
-      <article class="archive-card" data-category="web">
+      <article class="archive-card" data-category="android">
         <div>
           <div class="archive-card-head">
-            <div style="display:flex;align-items:flex-start;gap:0.75rem;">
-              <span class="archive-swatch" style="background:#b83c1c;" aria-hidden="true"></span>
+            <div style="display:flex;align-items:center;gap:0.85rem;">
+              <img src="/assets/apps/misaha/icon.png" width="48" height="48" alt="" style="border:2px solid var(--ink);flex-shrink:0;">
               <h2 class="archive-card-title">
-                <a href="https://github.com/Venomasa/misaha" target="_blank" rel="noopener noreferrer">misaha (&#x645;&#x650;&#x633;&#x64E;&#x627;&#x62D;&#x64E;&#x629;)</a>
+                <a href="/apps/misaha/">misaha (&#x645;&#x650;&#x633;&#x64E;&#x627;&#x62D;&#x64E;&#x629;)</a>
               </h2>
             </div>
-            <span class="stamp-badge">Offline</span>
+            <span class="stamp-badge">v1.5.0 &middot; APK</span>
           </div>
-          <p class="archive-card-body" style="margin-top:0.85rem;">Misaha 1+ is an offline-first cadastral survey and blueprint planner designed to work anywhere in a browser tab.</p>
-          <p class="archive-detail" style="margin-top:0.55rem;">Built to keep land measurements, plot geometry, and schematic layouts self-contained with zero cloud accounts or network dependency.</p>
+          <p class="archive-card-body" style="margin-top:0.9rem;">100% offline Android cadastral land area calculator and CAD blueprint planner built for surveyors, agricultural engineers, and landowners.</p>
+          <p class="archive-detail" style="margin-top:0.55rem;">Calculates metric square meters plus Egyptian Feddan, Qirat, and Sahm units instantly, and exports print-ready engineering blueprints as PDF or PNG in just 193 KB.</p>
         </div>
         <div class="archive-meta">
           <ul class="stack-list">
-            <li>HTML5</li>
-            <li>JavaScript</li>
-            <li>Offline-First</li>
+            <li>Android APK</li>
+            <li>Offline 100%</li>
+            <li>193 KB</li>
           </ul>
-          <a class="repo-cta" href="https://github.com/Venomasa/misaha" target="_blank" rel="noopener noreferrer">
-            <span>Inspect repo</span>
-            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
-              <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
-            </svg>
-          </a>
-        </div>
-      </article>
-
-      <article class="archive-card" data-category="game">
-        <div>
-          <div class="archive-card-head">
-            <div style="display:flex;align-items:flex-start;gap:0.75rem;">
-              <span class="archive-swatch" style="background:#136874;" aria-hidden="true"></span>
-              <h2 class="archive-card-title">
-                <a href="https://github.com/Venomasa/League-of-Customs" target="_blank" rel="noopener noreferrer">League-of-Customs</a>
-              </h2>
-            </div>
-            <span class="stamp-badge" data-repo-stars="League-of-Customs">1 Star</span>
-          </div>
-          <p class="archive-card-body" style="margin-top:0.85rem;">Hextech-themed League of Legends custom-match companion and instant team randomizer.</p>
-          <p class="archive-detail" style="margin-top:0.55rem;">Designed for custom game nights with friends. Drop ten players in, shuffle balanced squads, and run it all in a crisp Hextech client look right in the browser.</p>
-        </div>
-        <div class="archive-meta">
-          <ul class="stack-list">
-            <li>HTML5</li>
-            <li>CSS3</li>
-            <li>JavaScript</li>
-          </ul>
-          <a class="repo-cta" href="https://github.com/Venomasa/League-of-Customs" target="_blank" rel="noopener noreferrer">
-            <span>Inspect repo</span>
+          <a class="repo-cta" href="/apps/misaha/">
+            <span>Open app page</span>
             <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
               <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
             </svg>
@@ -226,25 +169,25 @@
       <article class="archive-card" data-category="game">
         <div>
           <div class="archive-card-head">
-            <div style="display:flex;align-items:flex-start;gap:0.75rem;">
-              <span class="archive-swatch" style="background:var(--card-bone-bg);" aria-hidden="true"></span>
+            <div style="display:flex;align-items:center;gap:0.85rem;">
+              <img src="/assets/apps/league-of-customs/icon.png" width="48" height="48" alt="" style="border:2px solid var(--ink);flex-shrink:0;">
               <h2 class="archive-card-title">
-                <a href="https://github.com/Venomasa/RoR2-Profile-Unlocker" target="_blank" rel="noopener noreferrer">RoR2-Profile-Unlocker</a>
+                <a href="/apps/league-of-customs/">League of Customs</a>
               </h2>
             </div>
-            <span class="stamp-badge">Save Tool</span>
+            <span class="stamp-badge">v0.7.1</span>
           </div>
-          <p class="archive-card-body" style="margin-top:0.85rem;">Profile unlocker and XML save editor for Risk of Rain 2 that handles both Steam and OnlineFix profiles cleanly.</p>
-          <p class="archive-detail" style="margin-top:0.55rem;">Locates local Risk of Rain 2 save directories automatically and unlocks survivors, loadouts, items, and artifacts without risking a corrupted profile file.</p>
+          <p class="archive-card-body" style="margin-top:0.9rem;">Hextech-styled Windows companion for League of Legends custom games, live patch notes, Runeterra lore, and direct LCU rune injection.</p>
+          <p class="archive-detail" style="margin-top:0.55rem;">Includes a 173-champion offline-cached Wiki, item recipe trees, 5v5 custom lobby team randomizer, solo challenge rolls, and Riot ID profile lookup.</p>
         </div>
         <div class="archive-meta">
           <ul class="stack-list">
-            <li>Python</li>
-            <li>Steam</li>
-            <li>OnlineFix</li>
+            <li>Windows</li>
+            <li>WebView2</li>
+            <li>17.9 MB</li>
           </ul>
-          <a class="repo-cta" href="https://github.com/Venomasa/RoR2-Profile-Unlocker" target="_blank" rel="noopener noreferrer">
-            <span>Inspect repo</span>
+          <a class="repo-cta" href="/apps/league-of-customs/">
+            <span>Open app page</span>
             <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
               <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
             </svg>

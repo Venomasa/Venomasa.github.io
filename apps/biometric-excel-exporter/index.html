@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem("color-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+  <title>BiometricExcelExporter / Venomasa Apps</title>
+  <meta name="description" content="Download BiometricExcelExporter: ZKTeco fingerprint attendance extractor with automatic subnet discovery and Arabic RTL Excel workbooks.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body style="--app-accent: #116e47; --app-accent-ink: #f4efe2;">
+  <div class="paper-grain" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-mark" href="/">
+        <span class="reg-dot" aria-hidden="true"></span>
+        <span>Venomasa</span>
+        <span class="brand-sub">/ workshop</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="/work/">Apps</a>
+        <a class="nav-link" href="https://github.com/Venomasa" target="_blank" rel="noopener noreferrer">
+          GitHub
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+          </svg>
+        </a>
+        <button type="button" class="theme-toggle" data-theme-toggle>
+          <span class="theme-toggle-ring">
+            <span class="theme-opt-light">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+              </svg>
+              <span class="sr-only">Switch to light theme</span>
+            </span>
+            <span class="theme-opt-dark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+              <span class="sr-only">Switch to dark theme</span>
+            </span>
+          </span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell">
+    <nav class="store-crumb" aria-label="Breadcrumb">
+      <a href="/work/">&larr; All Apps</a>
+      <span>apps / biometric-excel-exporter</span>
+    </nav>
+
+    <section class="store-hero">
+      <div class="store-identity">
+        <img class="store-icon" src="/assets/apps/biometric-excel-exporter/icon.svg" width="108" height="108" alt="BiometricExcelExporter icon">
+        <div>
+          <h1 class="store-title">BiometricExcelExporter</h1>
+          <p class="store-dev">Venomasa &middot; Desktop HR Utility</p>
+          <p class="store-tagline">Connects to ZKTeco biometric terminals over TCP/IP, pulls attendance punches, and builds clean multi-sheet Arabic RTL Excel workbooks in one click.</p>
+        </div>
+      </div>
+
+      <div class="store-actions">
+        <a class="btn-download" href="https://github.com/Venomasa/BiometricExcelExporter/releases/latest" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true">
+            <path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/>
+          </svg>
+          <span>Download v1.0.0 (.exe)</span>
+        </a>
+        <div class="store-secondary-row">
+          <a class="btn-secondary" href="https://github.com/Venomasa/BiometricExcelExporter" target="_blank" rel="noopener noreferrer">
+            <span>GitHub Repo</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+            </svg>
+          </a>
+        </div>
+        <span class="download-meta">Standalone Windows EXE &middot; MIT License</span>
+      </div>
+    </section>
+
+    <div class="store-stats" role="list" aria-label="App specifications">
+      <div class="store-stat-cell" role="listitem">
+        <span class="store-stat-label">Version</span>
+        <span class="store-stat-value">v1.0.0</span>
+      </div>
+      <div class="store-stat-cell" role="listitem">
+        <span class="store-stat-label">Platform</span>
+        <span class="store-stat-value">Windows 10 / 11</span>
+      </div>
+      <div class="store-stat-cell" role="listitem">
+        <span class="store-stat-label">Hardware</span>
+        <span class="store-stat-value">ZKTeco TCP/UDP</span>
+      </div>
+      <div class="store-stat-cell" role="listitem">
+        <span class="store-stat-label">Output</span>
+        <span class="store-stat-value">Arabic RTL .xlsx</span>
+      </div>
+    </div>
+
+    <section class="gallery-section" aria-labelledby="shots-heading">
+      <div class="gallery-head">
+        <h2 id="shots-heading" class="store-section-title">Screenshots</h2>
+        <div class="gallery-controls">
+          <button type="button" class="gallery-nav-btn" data-gallery-prev aria-label="Scroll screenshots left">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+          </button>
+          <button type="button" class="gallery-nav-btn" data-gallery-next aria-label="Scroll screenshots right">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="gallery-strip" data-gallery-strip>
+        <button type="button" class="shot-card" data-shot-src="/assets/apps/biometric-excel-exporter/shot-1.jpg" data-shot-alt="Setup screen with ZKTeco subnet discovery, date range presets, and mock mode">
+          <img src="/assets/apps/biometric-excel-exporter/shot-1.jpg" alt="Setup screen with ZKTeco subnet discovery, date range presets, and mock mode" loading="eager">
+          <span class="shot-zoom-tag" aria-hidden="true">Expand</span>
+        </button>
+        <button type="button" class="shot-card" data-shot-src="/assets/apps/biometric-excel-exporter/shot-2.jpg" data-shot-alt="Extracted attendance table with color-coded check-in and check-out rows and Excel export">
+          <img src="/assets/apps/biometric-excel-exporter/shot-2.jpg" alt="Extracted attendance table with color-coded check-in and check-out rows and Excel export" loading="lazy">
+          <span class="shot-zoom-tag" aria-hidden="true">Expand</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="store-body">
+      <div>
+        <section class="store-block">
+          <h2 class="store-section-title">About this app</h2>
+          <p class="store-prose">BiometricExcelExporter replaces clunky vendor HR utilities with a focused Arabic RTL desktop tool. Point it at any ZKTeco fingerprint scanner on your office network, pick a date preset, inspect the live punch table, and export a payroll-ready Excel workbook.</p>
+        </section>
+
+        <section class="store-block">
+          <h2 class="store-section-title">Key features</h2>
+          <ul class="feature-list">
+            <li><strong>Automatic Subnet Discovery:</strong> Multi-threaded local /24 network scanner locates ZKTeco devices on port 4370 and reports firmware and user counts.</li>
+            <li><strong>Two-Sheet Arabic RTL Workbooks:</strong> Sheet 1 lists color-coded check-in and check-out logs; Sheet 2 computes first punch, last punch, and daily work hours per employee.</li>
+            <li><strong>Built-in Mock Mode:</strong> Generate realistic sample attendance records to preview tables and Excel exports without a physical terminal connected.</li>
+            <li><strong>Quick Date Presets &amp; Search:</strong> One-click filters for Today, Yesterday, This Week (Sat-Fri), This Month, or All Records, plus live employee ID/name filtering.</li>
+            <li><strong>Zero-Install Standalone EXE:</strong> Compiled via PyInstaller with automatic PyQt6 and PySide6 compatibility when running from source.</li>
+          </ul>
+        </section>
+
+        <section class="store-block">
+          <h2 class="store-section-title">What's new</h2>
+          <div class="whats-new-box">
+            <div class="whats-new-ver">Release v1.0.0</div>
+            <p class="store-prose" style="font-size:1.05rem;margin-top:0.45rem;">Initial standalone release featuring Fox HR dark two-screen interface, subnet device discovery, built-in mock data generator, and automated GitHub Actions Windows EXE packaging.</p>
+          </div>
+        </section>
+      </div>
+
+      <aside class="store-sidebar">
+        <div class="info-panel">
+          <div class="info-panel-head">App Info</div>
+          <dl class="info-rows">
+            <div class="info-row"><dt>Version</dt><dd>1.0.0</dd></div>
+            <div class="info-row"><dt>Stack</dt><dd>Python, PyQt6, pyzk, openpyxl</dd></div>
+            <div class="info-row"><dt>Protocol</dt><dd>TCP / UDP (Port 4370)</dd></div>
+            <div class="info-row"><dt>UI Language</dt><dd>Arabic (RTL)</dd></div>
+            <div class="info-row"><dt>License</dt><dd>MIT</dd></div>
+          </dl>
+        </div>
+
+        <div class="info-panel">
+          <div class="info-panel-head">More Apps by Venomasa</div>
+          <div class="other-apps-list">
+            <a class="other-app-link" href="/apps/wallpaper-studio/">
+              <img src="/assets/apps/wallpaper-studio/icon.png" width="34" height="34" alt="">
+              <div>
+                <div class="other-app-name">WallpaperStudio</div>
+                <div class="other-app-meta">Windows &middot; v0.3.7</div>
+              </div>
+            </a>
+            <a class="other-app-link" href="/apps/misaha/">
+              <img src="/assets/apps/misaha/icon.png" width="34" height="34" alt="">
+              <div>
+                <div class="other-app-name">misaha (&#x645;&#x650;&#x633;&#x64E;&#x627;&#x62D;&#x64E;&#x629;)</div>
+                <div class="other-app-meta">Android APK &middot; v1.5.0</div>
+              </div>
+            </a>
+            <a class="other-app-link" href="/apps/league-of-customs/">
+              <img src="/assets/apps/league-of-customs/icon.png" width="34" height="34" alt="">
+              <div>
+                <div class="other-app-name">League of Customs</div>
+                <div class="other-app-meta">Windows &middot; v0.7.1</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="colophon">
+      <span><a href="/work/">&larr; Back to all apps</a></span>
+      <div class="colophon-links">
+        <a href="/">Front page</a>
+        <a href="https://github.com/Venomasa/BiometricExcelExporter" target="_blank" rel="noopener noreferrer">Source code</a>
+      </div>
+    </footer>
+  </main>
+
+  <dialog class="lightbox-dialog" closedby="any" data-lightbox aria-label="Screenshot preview">
+    <div class="lightbox-bar">
+      <span data-lightbox-counter>1 / 2</span>
+      <div class="lightbox-actions">
+        <button type="button" class="lightbox-btn" data-lightbox-prev aria-label="Previous screenshot">&larr;</button>
+        <button type="button" class="lightbox-btn" data-lightbox-next aria-label="Next screenshot">&rarr;</button>
+        <button type="button" class="lightbox-btn" data-lightbox-close aria-label="Close preview">ESC / &times;</button>
+      </div>
+    </div>
+    <div class="lightbox-stage">
+      <img src="" alt="" data-lightbox-img>
+      <p class="lightbox-caption" data-lightbox-caption></p>
+    </div>
+  </dialog>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem("color-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+  <title>WallpaperStudio / Venomasa Apps</title>
+  <meta name="description" content="Download WallpaperStudio v0.3.7 for Windows: desktop wallpaper manager with folder albums, Spotlight capture, scheduled slideshows, and Unsplash discovery.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body style="--app-accent: #2450be; --app-accent-ink: #f4efe2;">
+  <div class="paper-grain" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-mark" href="/">
+        <span class="reg-dot" aria-hidden="true"></span>
+        <span>Venomasa</span>
+        <span class="brand-sub">/ workshop</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="/work/">Apps</a>
+        <a class="nav-link" href="https://github.com/Venomasa" target="_blank" rel="noopener noreferrer">
+          GitHub
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+          </svg>
+        </a>
+        <button type="button" class="theme-toggle" data-theme-toggle>
+          <span class="theme-toggle-ring">
+            <span class="theme-opt-light">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+              </svg>
+              <span class="sr-only">Switch to light theme</span>
+            </span>
+            <span class="theme-opt-dark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+              <span class="sr-only">Switch to dark theme</span>
+            </span>
+          </span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell">
+    <nav class="store-crumb" aria-label="Breadcrumb">
+      <a href="/work/">&larr; All Apps</a>
+      <span>apps / wallpaper-studio</span>
+    </nav>
+
+    <section class="store-hero">
+      <div class="store-identity">
+        <img class="store-icon" src="/assets/apps/wallpaper-studio/icon.png" width="108" height="108" alt="WallpaperStudio icon">
+        <div>
+          <h1 class="store-title">WallpaperStudio</h1>
+          <p class="store-dev">Venomasa &middot; Desktop Personalization</p>
+          <p class="store-tagline">Fast Windows wallpaper manager with local folder albums, Spotlight capture, automatic slideshows, and optional Unsplash discovery.</p>
+        </div>
+      </div>
+
+      <div class="store-actions">
+        <a class="btn-download" href="https://github.com/Venomasa/WallpaperStudio/releases/download/v0.3.7/Wallpaper.Studio.Setup.0.3.7.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true">
+            <path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/>
+          </svg>
+          <span>Download Setup (71.2 MB)</span>
+        </a>
+        <div class="store-secondary-row">
+          <a class="btn-secondary" href="https://github.com/Venomasa/WallpaperStudio/releases/download/v0.3.7/Wallpaper.Studio.portable.0.3.7.exe">
+            <span>Portable EXE</span>
+          </a>
+          <a class="btn-secondary" href="https://github.com/Venomasa/WallpaperStudio" target="_blank" rel="noopener noreferrer">
+            <span>GitHub</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+            </svg>
+          </a>
+        </div>
+        <span class="download-meta">v0.3.7 &middot; Windows 10 / 11 &middot; Direct GitHub Release</span>
+      </div>
+    </section>
+
+    <div class="store-stats" role="list" aria-label="App specifications">
+      <div class="store-stat-cell" role="listitem">
+        <span class="store-stat-label">Version</span>
+        <span class="store-stat-value">v0.3.7</span>
+      </div>
+      <div class="store-stat-cell" role="listitem">
+        <span class="store-stat-label">Download Size</span>
+        <span class="store-stat-value">71.2 MB</span>
+      </div>
+      <div class="store-stat-cell" role="listitem">
+        <span class="store-stat-label">Platform</span>
+        <span class="store-stat-value">Windows 10 / 11</span>
+      </div>
+      <div class="store-stat-cell" role="listitem">
+        <span class="store-stat-label">Distribution</span>
+        <span class="store-stat-value">Setup &amp; Portable</span>
+      </div>
+    </div>
+
+    <section class="gallery-section" aria-labelledby="shots-heading">
+      <div class="gallery-head">
+        <h2 id="shots-heading" class="store-section-title">Screenshots</h2>
+        <div class="gallery-controls">
+          <button type="button" class="gallery-nav-btn" data-gallery-prev aria-label="Scroll screenshots left">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+          </button>
+          <button type="button" class="gallery-nav-btn" data-gallery-next aria-label="Scroll screenshots right">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="gallery-strip" data-gallery-strip>
+        <button type="button" class="shot-card" data-shot-src="/assets/apps/wallpaper-studio/shot-1.jpg" data-shot-alt="WallpaperStudio folder gallery with one-click Set wallpaper buttons and favourites">
+          <img src="/assets/apps/wallpaper-studio/shot-1.jpg" alt="WallpaperStudio folder gallery with one-click Set wallpaper buttons and favourites" loading="eager">
+          <span class="shot-zoom-tag" aria-hidden="true">Expand</span>
+        </button>
+        <button type="button" class="shot-card" data-shot-src="/assets/apps/wallpaper-studio/shot-2.jpg" data-shot-alt="Slideshow controls with custom rotation intervals, shuffle, and discovery streaming">
+          <img src="/assets/apps/wallpaper-studio/shot-2.jpg" alt="Slideshow controls with custom rotation intervals, shuffle, and discovery streaming" loading="lazy">
+          <span class="shot-zoom-tag" aria-hidden="true">Expand</span>
+        </button>
+        <button type="button" class="shot-card" data-shot-src="/assets/apps/wallpaper-studio/shot-3.jpg" data-shot-alt="Application settings for Windows startup, daily wallpaper schedule, and storage folder">
+          <img src="/assets/apps/wallpaper-studio/shot-3.jpg" alt="Application settings for Windows startup, daily wallpaper schedule, and storage folder" loading="lazy">
+          <span class="shot-zoom-tag" aria-hidden="true">Expand</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="store-body">
+      <div>
+        <section class="store-block">
+          <h2 class="store-section-title">About this app</h2>
+          <p class="store-prose">WallpaperStudio keeps your desktop backgrounds organized in clean local albums without needing a subscription or cloud account. Apply any image directly via native Windows SystemParametersInfo calls, rescue lock-screen Spotlight images, or let a tray-controlled slideshow rotate your setup automatically.</p>
+        </section>
+
+        <section class="store-block">
+          <h2 class="store-section-title">Key features</h2>
+          <ul class="feature-list">
+            <li><strong>Folder Albums &amp; Favourites:</strong> Mount any local wallpaper folder into the sidebar, star favourites, and switch backgrounds in one click.</li>
+            <li><strong>Windows Spotlight Collection:</strong> Automatically detects high-resolution landscape Windows Spotlight images so you can keep or copy them into your albums.</li>
+            <li><strong>Local &amp; Discovery Slideshows:</strong> Rotate wallpapers on a custom schedule with shuffle support and optional live Unsplash / Pexels discovery streams.</li>
+            <li><strong>Reliable Windows 11 Wallpaper Engine:</strong> Uses native P/Invoke SystemParametersInfo with registry fallback and hardware-acceleration disabled to prevent GPU driver crashes.</li>
+            <li><strong>System Tray &amp; Daily Wallpaper:</strong> Starts minimized with Windows and swaps your background on a daily schedule quietly in the background.</li>
+          </ul>
+        </section>
+
+        <section class="store-block">
+          <h2 class="store-section-title">What's new</h2>
+          <div class="whats-new-box">
+            <div class="whats-new-ver">Release v0.3.7 &middot; May 12, 2026</div>
+            <p class="store-prose" style="font-size:1.05rem;margin-top:0.45rem;">Latest stable Windows build shipping as both an NSIS Setup installer (71.2 MB) and a standalone portable executable (71.1 MB).</p>
+          </div>
+        </section>
+      </div>
+
+      <aside class="store-sidebar">
+        <div class="info-panel">
+          <div class="info-panel-head">App Info</div>
+          <dl class="info-rows">
+            <div class="info-row"><dt>Version</dt><dd>0.3.7</dd></div>
+            <div class="info-row"><dt>Updated</dt><dd>May 12, 2026</dd></div>
+            <div class="info-row"><dt>Setup Size</dt><dd>71.2 MB</dd></div>
+            <div class="info-row"><dt>Portable Size</dt><dd>71.1 MB</dd></div>
+            <div class="info-row"><dt>Runtime</dt><dd>Electron &middot; Node.js</dd></div>
+          </dl>
+        </div>
+
+        <div class="info-panel">
+          <div class="info-panel-head">More Apps by Venomasa</div>
+          <div class="other-apps-list">
+            <a class="other-app-link" href="/apps/biometric-excel-exporter/">
+              <img src="/assets/apps/biometric-excel-exporter/icon.svg" width="34" height="34" alt="">
+              <div>
+                <div class="other-app-name">BiometricExcelExporter</div>
+                <div class="other-app-meta">Windows &middot; v1.0.0</div>
+              </div>
+            </a>
+            <a class="other-app-link" href="/apps/misaha/">
+              <img src="/assets/apps/misaha/icon.png" width="34" height="34" alt="">
+              <div>
+                <div class="other-app-name">misaha (&#x645;&#x650;&#x633;&#x64E;&#x627;&#x62D;&#x64E;&#x629;)</div>
+                <div class="other-app-meta">Android APK &middot; v1.5.0</div>
+              </div>
+            </a>
+            <a class="other-app-link" href="/apps/league-of-customs/">
+              <img src="/assets/apps/league-of-customs/icon.png" width="34" height="34" alt="">
+              <div>
+                <div class="other-app-name">League of Customs</div>
+                <div class="other-app-meta">Windows &middot; v0.7.1</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="colophon">
+      <span><a href="/work/">&larr; Back to all apps</a></span>
+      <div class="colophon-links">
+        <a href="/">Front page</a>
+        <a href="https://github.com/Venomasa/WallpaperStudio/releases" target="_blank" rel="noopener noreferrer">All releases</a>
+      </div>
+    </footer>
+  </main>
+
+  <dialog class="lightbox-dialog" closedby="any" data-lightbox aria-label="Screenshot preview">
+    <div class="lightbox-bar">
+      <span data-lightbox-counter>1 / 3</span>
+      <div class="lightbox-actions">
+        <button type="button" class="lightbox-btn" data-lightbox-prev aria-label="Previous screenshot">&larr;</button>
+        <button type="button" class="lightbox-btn" data-lightbox-next aria-label="Next screenshot">&rarr;</button>
+        <button type="button" class="lightbox-btn" data-lightbox-close aria-label="Close preview">ESC / &times;</button>
+      </div>
+    </div>
+    <div class="lightbox-stage">
+      <img src="" alt="" data-lightbox-img>
+      <p class="lightbox-caption" data-lightbox-caption></p>
+    </div>
+  </dialog>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

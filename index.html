@@ -12,10 +12,10 @@
       }
     } catch {}
   </script>
-  <title>Venomasa / Scrappy Desktop &amp; Web Tools</title>
-  <meta name="description" content="Personal site of Venomasa: desktop utilities, offline web tools, and game-night helpers built in Python, JavaScript, and PyQt6.">
-  <meta property="og:title" content="Venomasa / Scrappy Desktop &amp; Web Tools">
-  <meta property="og:description" content="Desktop utilities, offline browser planners, and the occasional game-night helper.">
+  <title>Venomasa / Scrappy Desktop &amp; Mobile Tools</title>
+  <meta name="description" content="Personal site of Venomasa: desktop utilities, offline Android tools, and game-night companions built in Python, Electron, and web tech.">
+  <meta property="og:title" content="Venomasa / Scrappy Desktop &amp; Mobile Tools">
+  <meta property="og:description" content="Desktop utilities, offline cadastral tools, and the occasional game-night companion.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://venomasa.github.io/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
@@ -37,7 +37,7 @@
       </a>
 
       <nav class="site-nav" aria-label="Primary">
-        <a class="nav-link" href="/work/">Work</a>
+        <a class="nav-link" href="/work/">Apps</a>
         <a class="nav-link" href="https://github.com/Venomasa" target="_blank" rel="noopener noreferrer">
           GitHub
           <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
@@ -77,7 +77,7 @@
           <span class="tape-word">SCRAPPY</span>
         </span>
         <span class="poster-line poster-line-3">
-          <a class="outline-cta" href="/work/" aria-label="Tools: view all builds">
+          <a class="outline-cta" href="/work/" aria-label="Tools: view all apps">
             <span>TOOLS.</span>
             <svg class="outline-cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true">
               <path d="M6 18L18 6M8 6h10v10"/>
@@ -112,7 +112,7 @@
           </div>
           <p class="bio-copy">
             hey, i'm <strong>venomasa</strong>.<br>
-            i write desktop utilities, offline web tools, and the occasional game-night helper.
+            i write desktop utilities, offline mobile tools, and the occasional game-night companion.
           </p>
         </div>
 
@@ -156,7 +156,7 @@
           </button>
 
           <a class="social-link" href="/work/">
-            <span>Archive</span>
+            <span>All Apps</span>
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
               <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
             </svg>
@@ -165,12 +165,12 @@
       </div>
     </section>
 
-    <!-- Flush 3x2 Print-Ink Project Grid -->
+    <!-- Flush 2x2 Print-Ink Showcase Grid linking to App Store Pages -->
     <section class="projects-section" aria-labelledby="shipped-heading">
       <div class="section-bar">
         <h2 id="shipped-heading" class="section-heading">Stuff I shipped.</h2>
         <a class="section-aside" href="/work/">
-          <span>Full workshop notes (6)</span>
+          <span>Browse all 4 apps</span>
           <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
             <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
           </svg>
@@ -179,113 +179,90 @@
 
       <div class="project-grid">
         <!-- 1. BiometricExcelExporter -->
-        <a class="project-card card-emerald" href="https://github.com/Venomasa/BiometricExcelExporter" target="_blank" rel="noopener noreferrer">
+        <a class="project-card card-emerald" href="/apps/biometric-excel-exporter/">
           <span class="card-tab card-tab-eyelet" aria-hidden="true">v1.0.0</span>
           <div>
             <div class="card-top">
-              <span class="card-lang">Python &middot; PyQt6</span>
+              <span class="card-lang">Windows &middot; Python &middot; PyQt6</span>
               <svg class="card-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
                 <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
               </svg>
             </div>
-            <h3 class="card-title">BiometricExcelExporter</h3>
-            <p class="card-desc">Standalone desktop app that scans a local subnet for ZKTeco devices and exports multi-sheet Arabic RTL attendance workbooks.</p>
+            <div class="card-app-row">
+              <img class="card-app-icon" src="/assets/apps/biometric-excel-exporter/icon.svg" width="44" height="44" alt="">
+              <h3 class="card-title">BiometricExcelExporter</h3>
+            </div>
+            <p class="card-desc">Standalone desktop app that scans a local subnet for ZKTeco fingerprint devices and exports multi-sheet Arabic RTL attendance workbooks.</p>
           </div>
           <div class="card-foot">
             <span>ZKTeco &middot; RTL Excel</span>
-            <span class="card-stat">Release v1.0.0</span>
+            <span class="card-stat">Screenshots &amp; Download &rarr;</span>
           </div>
         </a>
 
-        <!-- 2. windows-spotlight-saver -->
-        <a class="project-card card-ochre" href="https://github.com/Venomasa/windows-spotlight-saver" target="_blank" rel="noopener noreferrer">
-          <span class="card-tab" data-repo-stars="windows-spotlight-saver" data-star-format="compact" aria-hidden="true">★ 3</span>
+        <!-- 2. WallpaperStudio -->
+        <a class="project-card card-cobalt" href="/apps/wallpaper-studio/">
+          <span class="card-tab" aria-hidden="true">v0.3.7</span>
           <div>
             <div class="card-top">
-              <span class="card-lang">Python</span>
+              <span class="card-lang">Windows &middot; Electron</span>
               <svg class="card-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
                 <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
               </svg>
             </div>
-            <h3 class="card-title">windows-spotlight-saver</h3>
-            <p class="card-desc">Rescues the current Windows Spotlight lock-screen or desktop wallpaper and drops a clean copy right onto your desktop.</p>
+            <div class="card-app-row">
+              <img class="card-app-icon" src="/assets/apps/wallpaper-studio/icon.png" width="44" height="44" alt="">
+              <h3 class="card-title">WallpaperStudio</h3>
+            </div>
+            <p class="card-desc">Windows desktop wallpaper manager with folder albums, Spotlight capture, scheduled slideshows, and optional Unsplash discovery.</p>
           </div>
           <div class="card-foot">
-            <span>Windows Utility</span>
-            <span class="card-stat" data-repo-stars="windows-spotlight-saver">3 Stars</span>
+            <span>Setup &amp; Portable EXE</span>
+            <span class="card-stat">Screenshots &amp; Download &rarr;</span>
           </div>
         </a>
 
-        <!-- 3. WallpaperStudio -->
-        <a class="project-card card-cobalt" href="https://github.com/Venomasa/WallpaperStudio" target="_blank" rel="noopener noreferrer">
+        <!-- 3. misaha -->
+        <a class="project-card card-brick" href="/apps/misaha/">
+          <span class="card-tab card-tab-ruler" aria-hidden="true">OFFLINE &middot; APK</span>
           <div>
             <div class="card-top">
-              <span class="card-lang">Electron &middot; JavaScript</span>
+              <span class="card-lang">Android &middot; Offline-First</span>
               <svg class="card-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
                 <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
               </svg>
             </div>
-            <h3 class="card-title">WallpaperStudio</h3>
-            <p class="card-desc">Desktop wallpaper manager built on Electron with optional online fetching and local collection organization.</p>
+            <div class="card-app-row">
+              <img class="card-app-icon" src="/assets/apps/misaha/icon.png" width="44" height="44" alt="">
+              <h3 class="card-title">misaha (&#x645;&#x650;&#x633;&#x64E;&#x627;&#x62D;&#x64E;&#x629;)</h3>
+            </div>
+            <p class="card-desc">100% offline cadastral land calculator and CAD blueprint planner with Egyptian Feddan / Qirat / Sahm conversions and PDF/PNG export.</p>
           </div>
           <div class="card-foot">
-            <span>Desktop App</span>
-            <span class="card-stat" data-repo-stars="WallpaperStudio">1 Star</span>
+            <span>v1.5.0 &middot; 193 KB APK</span>
+            <span class="card-stat">Screenshots &amp; Download &rarr;</span>
           </div>
         </a>
 
-        <!-- 4. misaha -->
-        <a class="project-card card-brick" href="https://github.com/Venomasa/misaha" target="_blank" rel="noopener noreferrer">
-          <span class="card-tab card-tab-ruler" aria-hidden="true">OFFLINE</span>
+        <!-- 4. League-of-Customs -->
+        <a class="project-card card-teal" href="/apps/league-of-customs/">
+          <span class="card-tab card-tab-bottom" aria-hidden="true">v0.7.1</span>
           <div>
             <div class="card-top">
-              <span class="card-lang">HTML &middot; JavaScript</span>
+              <span class="card-lang">Windows &middot; WebView2</span>
               <svg class="card-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
                 <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
               </svg>
             </div>
-            <h3 class="card-title">misaha (&#x645;&#x650;&#x633;&#x64E;&#x627;&#x62D;&#x64E;&#x629;)</h3>
-            <p class="card-desc">Offline cadastral survey and blueprint planner that calculates plots and sketches straight in the browser with zero server calls.</p>
-          </div>
-          <div class="card-foot">
-            <span>Blueprint Planner</span>
-            <span class="card-stat">Zero-Backend</span>
-          </div>
-        </a>
-
-        <!-- 5. League-of-Customs -->
-        <a class="project-card card-teal" href="https://github.com/Venomasa/League-of-Customs" target="_blank" rel="noopener noreferrer">
-          <div>
-            <div class="card-top">
-              <span class="card-lang">HTML &middot; CSS &middot; JS</span>
-              <svg class="card-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
-                <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
-              </svg>
+            <div class="card-app-row">
+              <img class="card-app-icon" src="/assets/apps/league-of-customs/icon.png" width="44" height="44" alt="">
+              <h3 class="card-title">League of Customs</h3>
             </div>
-            <h3 class="card-title">League-of-Customs</h3>
-            <p class="card-desc">Hextech-styled League of Legends custom-lobby companion and team randomizer for painless five-vs-five nights.</p>
+            <p class="card-desc">Standalone Hextech companion for League of Legends: live patch notes, 173-champion Wiki, Runeterra lore, team randomizer, and LCU rune injector.</p>
           </div>
           <div class="card-foot">
-            <span>Game Companion</span>
-            <span class="card-stat" data-repo-stars="League-of-Customs">1 Star</span>
-          </div>
-        </a>
-
-        <!-- 6. RoR2-Profile-Unlocker -->
-        <a class="project-card card-bone" href="https://github.com/Venomasa/RoR2-Profile-Unlocker" target="_blank" rel="noopener noreferrer">
-          <div>
-            <div class="card-top">
-              <span class="card-lang">Python</span>
-              <svg class="card-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
-                <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
-              </svg>
-            </div>
-            <h3 class="card-title">RoR2-Profile-Unlocker</h3>
-            <p class="card-desc">Save-file editor and profile unlocker for Risk of Rain 2 supporting both Steam and OnlineFix local saves.</p>
-          </div>
-          <div class="card-foot">
-            <span>Save Editor</span>
-            <span class="card-stat">Steam &middot; OnlineFix</span>
+            <span>Setup EXE &amp; Portable ZIP</span>
+            <span class="card-stat">Screenshots &amp; Download &rarr;</span>
           </div>
         </a>
       </div>
@@ -294,7 +271,7 @@
     <footer class="colophon">
       <span>Venomasa / plain HTML, CSS &amp; JS. zero frameworks.</span>
       <div class="colophon-links">
-        <a href="/work/">Workshop archive</a>
+        <a href="/work/">All apps</a>
         <a href="https://github.com/Venomasa/Venomasa.github.io" target="_blank" rel="noopener noreferrer">Page source</a>
       </div>
     </footer>

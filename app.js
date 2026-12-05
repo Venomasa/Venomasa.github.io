@@ -185,10 +185,91 @@
         syncSpan();
 
         if (archiveCount) {
-          archiveCount.textContent = `Showing ${visible} of ${total} builds`;
+          archiveCount.textContent = `Showing ${visible} of ${total} apps`;
         }
       });
     });
+  }
+
+  /* -----------------------------------------------------------------------
+     8. App Store Screenshot Gallery & Native <dialog> Lightbox
+     ----------------------------------------------------------------------- */
+  const galleryStrip = document.querySelector('[data-gallery-strip]');
+  const shotTriggers = Array.from(document.querySelectorAll('[data-shot-src]'));
+  const lightbox = document.querySelector('[data-lightbox]');
+
+  if (galleryStrip) {
+    const prevStrip = document.querySelector('[data-gallery-prev]');
+    const nextStrip = document.querySelector('[data-gallery-next]');
+    const step = () => Math.max(280, Math.round(galleryStrip.clientWidth * 0.7));
+    if (prevStrip) {
+      prevStrip.addEventListener('click', () => {
+        galleryStrip.scrollBy({ left: -step(), behavior: 'smooth' });
+      });
+    }
+    if (nextStrip) {
+      nextStrip.addEventListener('click', () => {
+        galleryStrip.scrollBy({ left: step(), behavior: 'smooth' });
+      });
+    }
+  }
+
+  if (lightbox && shotTriggers.length) {
+    const lbImg = lightbox.querySelector('[data-lightbox-img]');
+    const lbCaption = lightbox.querySelector('[data-lightbox-caption]');
+    const lbCounter = lightbox.querySelector('[data-lightbox-counter]');
+    const lbPrev = lightbox.querySelector('[data-lightbox-prev]');
+    const lbNext = lightbox.querySelector('[data-lightbox-next]');
+    const lbClose = lightbox.querySelector('[data-lightbox-close]');
+    let currentIndex = 0;
+
+    const showSlide = (i) => {
+      currentIndex = (i + shotTriggers.length) % shotTriggers.length;
+      const trigger = shotTriggers[currentIndex];
+      const src = trigger.getAttribute('data-shot-src') || '';
+      const alt = trigger.getAttribute('data-shot-alt') || '';
+      if (lbImg) {
+        lbImg.src = src;
+        lbImg.alt = alt;
+      }
+      if (lbCaption) lbCaption.textContent = alt;
+      if (lbCounter) lbCounter.textContent = `${currentIndex + 1} / ${shotTriggers.length}`;
+    };
+
+    shotTriggers.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        showSlide(idx);
+        lightbox.showModal();
+      });
+    });
+
+    if (lbPrev) lbPrev.addEventListener('click', () => showSlide(currentIndex - 1));
+    if (lbNext) lbNext.addEventListener('click', () => showSlide(currentIndex + 1));
+    if (lbClose) lbClose.addEventListener('click', () => lightbox.close());
+
+    lightbox.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        showSlide(currentIndex - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        showSlide(currentIndex + 1);
+      }
+    });
+
+    /* Fallback light-dismiss for browsers without <dialog closedby="any"> */
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      lightbox.addEventListener('click', (event) => {
+        if (event.target !== lightbox) return;
+        const rect = lightbox.getBoundingClientRect();
+        const inside =
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width;
+        if (!inside) lightbox.close();
+      });
+    }
   }
 
   /* -----------------------------------------------------------------------
