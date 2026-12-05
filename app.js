@@ -49,9 +49,9 @@
   });
 
   /* -----------------------------------------------------------------------
-     2. Live Cairo local clock (quiet 15s updates, tabular numerals)
+     2. Live Egypt local clock (quiet 15s updates, tabular numerals)
      ----------------------------------------------------------------------- */
-  const clockEl = document.querySelector('[data-cairo-clock]');
+  const clockEl = document.querySelector('[data-local-clock]');
   if (clockEl) {
     const fmt = new Intl.DateTimeFormat('en-GB', {
       timeZone: 'Africa/Cairo',
@@ -61,9 +61,9 @@
     });
     const renderClock = () => {
       try {
-        clockEl.textContent = `${fmt.format(new Date())} Cairo`;
+        clockEl.textContent = `${fmt.format(new Date())} EET`;
       } catch {
-        clockEl.textContent = 'UTC+2 Cairo';
+        clockEl.textContent = 'UTC+2 EET';
       }
     };
     renderClock();
