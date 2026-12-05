@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem("color-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+  <title>Venomasa — Scrappy Desktop &amp; Web Tools</title>
+  <meta name="description" content="Personal site of Venomasa — desktop utilities, offline web tools, and game-night helpers built in Python, JavaScript, and PyQt6.">
+  <meta property="og:title" content="Venomasa — Scrappy Desktop &amp; Web Tools">
+  <meta property="og:description" content="Desktop utilities, offline browser planners, and the occasional game-night helper.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://venomasa.github.io/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-mark" href="index.html" aria-current="page">
+        <span class="reg-dot" aria-hidden="true"></span>
+        <span>Venomasa</span>
+        <span class="brand-sub">/ workshop</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="work.html">Work</a>
+        <a class="nav-link" href="https://github.com/Venomasa" target="_blank" rel="noopener noreferrer">
+          GitHub
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+          </svg>
+        </a>
+        <button type="button" class="theme-toggle" data-theme-toggle>
+          <span class="theme-toggle-ring">
+            <span class="theme-opt-light">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+              </svg>
+              <span class="sr-only">Switch to light theme</span>
+            </span>
+            <span class="theme-opt-dark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+              <span class="sr-only">Switch to dark theme</span>
+            </span>
+          </span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell">
+    <!-- Asymmetric Editorial Poster Hero -->
+    <section class="hero" aria-label="Introduction">
+      <h1 class="hero-poster">
+        <span class="poster-line poster-line-1">
+          <span>I BUILD</span>
+          <span class="proof-note">mostly small</span>
+        </span>
+        <span class="poster-line poster-line-2">
+          <span class="tape-word">SCRAPPY</span>
+        </span>
+        <span class="poster-line poster-line-3">
+          <a class="outline-cta" href="work.html" aria-label="Tools — view all builds">
+            <span>TOOLS.</span>
+            <svg class="outline-cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true">
+              <path d="M6 18L18 6M8 6h10v10"/>
+            </svg>
+          </a>
+        </span>
+      </h1>
+
+      <!-- Drafting / registration vertical divider -->
+      <div class="reg-rail" aria-hidden="true">
+        <svg viewBox="0 0 22 320" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="11" y1="6" x2="11" y2="314"/>
+          <circle cx="11" cy="24" r="5" fill="var(--bg)"/>
+          <line x1="3" y1="24" x2="19" y2="24"/>
+          <line x1="6" y1="92" x2="16" y2="92"/>
+          <line x1="8" y1="108" x2="14" y2="108"/>
+          <line x1="6" y1="124" x2="16" y2="124"/>
+          <polyline points="11,168 17,178 5,192 17,206 5,220 11,230"/>
+          <circle cx="11" cy="296" r="5" fill="var(--bg)"/>
+          <line x1="3" y1="296" x2="19" y2="296"/>
+        </svg>
+      </div>
+
+      <!-- Bio & Field Spec Column -->
+      <div class="bio-col">
+        <div class="bio-head">
+          <div class="avatar-wrap" data-avatar-wrap>
+            <span class="avatar-note" data-avatar-note role="status" aria-live="polite">fitter. happier. more productive.</span>
+            <button type="button" class="avatar-btn" data-avatar-btn aria-label="Venomasa avatar — click for a note">
+              <img src="assets/avatar.jpg" width="84" height="84" alt="Radiohead OK Computer album artwork used as Venomasa's avatar">
+            </button>
+          </div>
+          <p class="bio-copy">
+            hey, i'm <strong>venomasa</strong>.<br>
+            i write desktop utilities, offline web tools, and the occasional game-night helper.
+          </p>
+        </div>
+
+        <div class="spec-grid" role="list" aria-label="Quick profile details">
+          <div class="spec-cell" role="listitem">
+            <span class="spec-key">Base</span>
+            <span class="spec-val">Cairo, EG</span>
+            <span class="spec-sub" data-cairo-clock>UTC+2 Cairo</span>
+          </div>
+
+          <div class="spec-cell" role="listitem">
+            <span class="spec-key">Usual Tools</span>
+            <span class="spec-val">Python &middot; JS &middot; PyQt6</span>
+            <span class="spec-sub">Electron &amp; vanilla web</span>
+          </div>
+
+          <div class="spec-cell spec-cell-wide" role="listitem">
+            <span class="spec-key">Currently</span>
+            <button type="button" class="spec-status-btn" data-status-btn aria-label="Cycle current status note">
+              <span class="spec-val" data-status-text>fixing small annoyances with smaller scripts.</span>
+              <span class="spec-cycle-hint" aria-hidden="true">[next]</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="social-strip">
+          <a class="social-link" href="https://github.com/Venomasa" target="_blank" rel="noopener noreferrer">
+            <span>GitHub</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+            </svg>
+          </a>
+
+          <button type="button" class="social-link" data-copy-email="sniperasa8@gmail.com" aria-label="Copy email address sniperasa8@gmail.com">
+            <span>Email</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+              <rect x="5" y="5" width="8" height="8"/>
+              <path d="M3 11V3h8"/>
+            </svg>
+            <span class="copy-stamp" aria-hidden="true">Copied</span>
+          </button>
+
+          <a class="social-link" href="work.html">
+            <span>Archive</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flush 3x2 Print-Ink Project Grid -->
+    <section class="projects-section" aria-labelledby="shipped-heading">
+      <div class="section-bar">
+        <h2 id="shipped-heading" class="section-heading">Stuff I shipped.</h2>
+        <a class="section-aside" href="work.html">
+          <span>Full workshop notes (6)</span>
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="project-grid">
+        <!-- 1. BiometricExcelExporter -->
+        <a class="project-card card-emerald" href="https://github.com/Venomasa/BiometricExcelExporter" target="_blank" rel="noopener noreferrer">
+          <span class="card-tab card-tab-eyelet" aria-hidden="true">v1.0.0</span>
+          <div>
+            <div class="card-top">
+              <span class="card-lang">Python &middot; PyQt6</span>
+              <svg class="card-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+              </svg>
+            </div>
+            <h3 class="card-title">BiometricExcelExporter</h3>
+            <p class="card-desc">Standalone desktop app that scans a local subnet for ZKTeco devices and exports multi-sheet Arabic RTL attendance workbooks.</p>
+          </div>
+          <div class="card-foot">
+            <span>ZKTeco &middot; RTL Excel</span>
+            <span class="card-stat">Release v1.0.0</span>
+          </div>
+        </a>
+
+        <!-- 2. windows-spotlight-saver -->
+        <a class="project-card card-ochre" href="https://github.com/Venomasa/windows-spotlight-saver" target="_blank" rel="noopener noreferrer">
+          <span class="card-tab" data-repo-stars="windows-spotlight-saver" data-star-format="compact" aria-hidden="true">★ 3</span>
+          <div>
+            <div class="card-top">
+              <span class="card-lang">Python</span>
+              <svg class="card-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+              </svg>
+            </div>
+            <h3 class="card-title">windows-spotlight-saver</h3>
+            <p class="card-desc">Rescues the current Windows Spotlight lock-screen or desktop wallpaper and drops a clean copy right onto your desktop.</p>
+          </div>
+          <div class="card-foot">
+            <span>Windows Utility</span>
+            <span class="card-stat" data-repo-stars="windows-spotlight-saver">3 Stars</span>
+          </div>
+        </a>
+
+        <!-- 3. WallpaperStudio -->
+        <a class="project-card card-cobalt" href="https://github.com/Venomasa/WallpaperStudio" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="card-top">
+              <span class="card-lang">Electron &middot; JavaScript</span>
+              <svg class="card-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+              </svg>
+            </div>
+            <h3 class="card-title">WallpaperStudio</h3>
+            <p class="card-desc">Desktop wallpaper manager built on Electron with optional online fetching and local collection organization.</p>
+          </div>
+          <div class="card-foot">
+            <span>Desktop App</span>
+            <span class="card-stat" data-repo-stars="WallpaperStudio">1 Star</span>
+          </div>
+        </a>
+
+        <!-- 4. misaha -->
+        <a class="project-card card-brick" href="https://github.com/Venomasa/misaha" target="_blank" rel="noopener noreferrer">
+          <span class="card-tab card-tab-ruler" aria-hidden="true">OFFLINE</span>
+          <div>
+            <div class="card-top">
+              <span class="card-lang">HTML &middot; JavaScript</span>
+              <svg class="card-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+              </svg>
+            </div>
+            <h3 class="card-title">misaha (&#x645;&#x650;&#x633;&#x64E;&#x627;&#x62D;&#x64E;&#x629;)</h3>
+            <p class="card-desc">Offline cadastral survey and blueprint planner that calculates plots and sketches straight in the browser with zero server calls.</p>
+          </div>
+          <div class="card-foot">
+            <span>Blueprint Planner</span>
+            <span class="card-stat">Zero-Backend</span>
+          </div>
+        </a>
+
+        <!-- 5. League-of-Customs -->
+        <a class="project-card card-teal" href="https://github.com/Venomasa/League-of-Customs" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="card-top">
+              <span class="card-lang">HTML &middot; CSS &middot; JS</span>
+              <svg class="card-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+              </svg>
+            </div>
+            <h3 class="card-title">League-of-Customs</h3>
+            <p class="card-desc">Hextech-styled League of Legends custom-lobby companion and team randomizer for painless five-vs-five nights.</p>
+          </div>
+          <div class="card-foot">
+            <span>Game Companion</span>
+            <span class="card-stat" data-repo-stars="League-of-Customs">1 Star</span>
+          </div>
+        </a>
+
+        <!-- 6. RoR2-Profile-Unlocker -->
+        <a class="project-card card-bone" href="https://github.com/Venomasa/RoR2-Profile-Unlocker" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="card-top">
+              <span class="card-lang">Python</span>
+              <svg class="card-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+              </svg>
+            </div>
+            <h3 class="card-title">RoR2-Profile-Unlocker</h3>
+            <p class="card-desc">Save-file editor and profile unlocker for Risk of Rain 2 supporting both Steam and OnlineFix local saves.</p>
+          </div>
+          <div class="card-foot">
+            <span>Save Editor</span>
+            <span class="card-stat">Steam &middot; OnlineFix</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <span>Venomasa &mdash; plain HTML, CSS &amp; JS. zero frameworks.</span>
+      <div class="colophon-links">
+        <a href="work.html">Workshop archive</a>
+        <a href="https://github.com/Venomasa/Venomasa.github.io" target="_blank" rel="noopener noreferrer">Page source</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

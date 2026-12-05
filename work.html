@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem("color-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+  <title>Work — Venomasa</title>
+  <meta name="description" content="Complete workshop archive of desktop apps, offline web tools, and game utilities built by Venomasa.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-mark" href="index.html">
+        <span class="reg-dot" aria-hidden="true"></span>
+        <span>Venomasa</span>
+        <span class="brand-sub">/ workshop</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="work.html" aria-current="page">Work</a>
+        <a class="nav-link" href="https://github.com/Venomasa" target="_blank" rel="noopener noreferrer">
+          GitHub
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+          </svg>
+        </a>
+        <button type="button" class="theme-toggle" data-theme-toggle>
+          <span class="theme-toggle-ring">
+            <span class="theme-opt-light">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+              </svg>
+              <span class="sr-only">Switch to light theme</span>
+            </span>
+            <span class="theme-opt-dark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+              <span class="sr-only">Switch to dark theme</span>
+            </span>
+          </span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell">
+    <section class="archive-hero">
+      <h1 class="archive-title">Workshop.</h1>
+      <p class="archive-lead">Every tool here started with a real itch &mdash; a fingerprint scanner with clunky software, a disappearing lock-screen photo, or a five-man custom lobby that needed fair teams.</p>
+    </section>
+
+    <div class="filter-bar">
+      <div class="filter-group" role="group" aria-label="Filter projects by category">
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-filter="desktop" aria-pressed="false">Desktop</button>
+        <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
+        <button type="button" class="filter-btn" data-filter="game" aria-pressed="false">Game</button>
+      </div>
+      <span class="archive-count" data-archive-count aria-live="polite">Showing 6 of 6 builds</span>
+    </div>
+
+    <div class="archive-grid">
+      <article class="archive-card" data-category="desktop">
+        <div>
+          <div class="archive-card-head">
+            <div style="display:flex;align-items:flex-start;gap:0.75rem;">
+              <span class="archive-swatch" style="background:#116e47;" aria-hidden="true"></span>
+              <h2 class="archive-card-title">
+                <a href="https://github.com/Venomasa/BiometricExcelExporter" target="_blank" rel="noopener noreferrer">BiometricExcelExporter</a>
+              </h2>
+            </div>
+            <span class="stamp-badge">v1.0.0</span>
+          </div>
+          <p class="archive-card-body" style="margin-top:0.85rem;">Standalone desktop utility for extracting attendance logs from ZKTeco fingerprint terminals without wrestling vendor software.</p>
+          <p class="archive-detail" style="margin-top:0.55rem;">Automatically scans the local subnet to locate devices over TCP, pulls raw punch records via pyzk, computes net work hours, and builds clean multi-sheet Arabic RTL Excel workbooks ready for payroll.</p>
+        </div>
+        <div class="archive-meta">
+          <ul class="stack-list">
+            <li>Python</li>
+            <li>PyQt6</li>
+            <li>pyzk</li>
+            <li>openpyxl</li>
+          </ul>
+          <a class="repo-cta" href="https://github.com/Venomasa/BiometricExcelExporter" target="_blank" rel="noopener noreferrer">
+            <span>Inspect repo</span>
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="archive-card" data-category="desktop">
+        <div>
+          <div class="archive-card-head">
+            <div style="display:flex;align-items:flex-start;gap:0.75rem;">
+              <span class="archive-swatch" style="background:#eab62b;" aria-hidden="true"></span>
+              <h2 class="archive-card-title">
+                <a href="https://github.com/Venomasa/windows-spotlight-saver" target="_blank" rel="noopener noreferrer">windows-spotlight-saver</a>
+              </h2>
+            </div>
+            <span class="stamp-badge" data-repo-stars="windows-spotlight-saver">3 Stars</span>
+          </div>
+          <p class="archive-card-body" style="margin-top:0.85rem;">One-step saver for Windows Spotlight lock-screen and desktop wallpapers before Windows quietly rotates them away.</p>
+          <p class="archive-detail" style="margin-top:0.55rem;">Reads the active Spotlight asset cache directly on Windows 10/11, resolves the full-resolution image, and copies it straight onto your desktop with a readable filename.</p>
+        </div>
+        <div class="archive-meta">
+          <ul class="stack-list">
+            <li>Python</li>
+            <li>Windows 10/11</li>
+          </ul>
+          <a class="repo-cta" href="https://github.com/Venomasa/windows-spotlight-saver" target="_blank" rel="noopener noreferrer">
+            <span>Inspect repo</span>
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="archive-card" data-category="desktop">
+        <div>
+          <div class="archive-card-head">
+            <div style="display:flex;align-items:flex-start;gap:0.75rem;">
+              <span class="archive-swatch" style="background:#2450be;" aria-hidden="true"></span>
+              <h2 class="archive-card-title">
+                <a href="https://github.com/Venomasa/WallpaperStudio" target="_blank" rel="noopener noreferrer">WallpaperStudio</a>
+              </h2>
+            </div>
+            <span class="stamp-badge" data-repo-stars="WallpaperStudio">1 Star</span>
+          </div>
+          <p class="archive-card-body" style="margin-top:0.85rem;">Desktop wallpaper studio built on Electron for curating local collections and pulling fresh backgrounds on demand.</p>
+          <p class="archive-detail" style="margin-top:0.55rem;">Pairs a fast visual gallery with optional online wallpaper fetching and collection presets so switching desktop setups stays quick and offline-friendly.</p>
+        </div>
+        <div class="archive-meta">
+          <ul class="stack-list">
+            <li>Electron</li>
+            <li>JavaScript</li>
+            <li>Node.js</li>
+          </ul>
+          <a class="repo-cta" href="https://github.com/Venomasa/WallpaperStudio" target="_blank" rel="noopener noreferrer">
+            <span>Inspect repo</span>
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="archive-card" data-category="web">
+        <div>
+          <div class="archive-card-head">
+            <div style="display:flex;align-items:flex-start;gap:0.75rem;">
+              <span class="archive-swatch" style="background:#b83c1c;" aria-hidden="true"></span>
+              <h2 class="archive-card-title">
+                <a href="https://github.com/Venomasa/misaha" target="_blank" rel="noopener noreferrer">misaha (&#x645;&#x650;&#x633;&#x64E;&#x627;&#x62D;&#x64E;&#x629;)</a>
+              </h2>
+            </div>
+            <span class="stamp-badge">Offline</span>
+          </div>
+          <p class="archive-card-body" style="margin-top:0.85rem;">Misaha 1+ &mdash; an offline-first cadastral survey and blueprint planner designed to work anywhere in a browser tab.</p>
+          <p class="archive-detail" style="margin-top:0.55rem;">Built to keep land measurements, plot geometry, and schematic layouts self-contained with zero cloud accounts or network dependency.</p>
+        </div>
+        <div class="archive-meta">
+          <ul class="stack-list">
+            <li>HTML5</li>
+            <li>JavaScript</li>
+            <li>Offline-First</li>
+          </ul>
+          <a class="repo-cta" href="https://github.com/Venomasa/misaha" target="_blank" rel="noopener noreferrer">
+            <span>Inspect repo</span>
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="archive-card" data-category="game">
+        <div>
+          <div class="archive-card-head">
+            <div style="display:flex;align-items:flex-start;gap:0.75rem;">
+              <span class="archive-swatch" style="background:#136874;" aria-hidden="true"></span>
+              <h2 class="archive-card-title">
+                <a href="https://github.com/Venomasa/League-of-Customs" target="_blank" rel="noopener noreferrer">League-of-Customs</a>
+              </h2>
+            </div>
+            <span class="stamp-badge" data-repo-stars="League-of-Customs">1 Star</span>
+          </div>
+          <p class="archive-card-body" style="margin-top:0.85rem;">Hextech-themed League of Legends custom-match companion and instant team randomizer.</p>
+          <p class="archive-detail" style="margin-top:0.55rem;">Designed for custom game nights with friends &mdash; drops the ten players in, shuffles balanced squads, and wraps it in a crisp Hextech client aesthetic right in the browser.</p>
+        </div>
+        <div class="archive-meta">
+          <ul class="stack-list">
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>JavaScript</li>
+          </ul>
+          <a class="repo-cta" href="https://github.com/Venomasa/League-of-Customs" target="_blank" rel="noopener noreferrer">
+            <span>Inspect repo</span>
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="archive-card" data-category="game">
+        <div>
+          <div class="archive-card-head">
+            <div style="display:flex;align-items:flex-start;gap:0.75rem;">
+              <span class="archive-swatch" style="background:var(--card-bone-bg);" aria-hidden="true"></span>
+              <h2 class="archive-card-title">
+                <a href="https://github.com/Venomasa/RoR2-Profile-Unlocker" target="_blank" rel="noopener noreferrer">RoR2-Profile-Unlocker</a>
+              </h2>
+            </div>
+            <span class="stamp-badge">Save Tool</span>
+          </div>
+          <p class="archive-card-body" style="margin-top:0.85rem;">Profile unlocker and XML save editor for Risk of Rain 2 that handles both Steam and OnlineFix profiles cleanly.</p>
+          <p class="archive-detail" style="margin-top:0.55rem;">Locates local Risk of Rain 2 save directories automatically and unlocks survivors, loadouts, items, and artifacts without risking a corrupted profile file.</p>
+        </div>
+        <div class="archive-meta">
+          <ul class="stack-list">
+            <li>Python</li>
+            <li>Steam</li>
+            <li>OnlineFix</li>
+          </ul>
+          <a class="repo-cta" href="https://github.com/Venomasa/RoR2-Profile-Unlocker" target="_blank" rel="noopener noreferrer">
+            <span>Inspect repo</span>
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <footer class="colophon">
+      <span><a href="index.html">&larr; Back to front page</a></span>
+      <div class="colophon-links">
+        <a href="https://github.com/Venomasa" target="_blank" rel="noopener noreferrer">All repos on GitHub</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

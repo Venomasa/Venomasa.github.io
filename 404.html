@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem("color-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+  <title>404 — Venomasa</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-mark" href="index.html">
+        <span class="reg-dot" aria-hidden="true"></span>
+        <span>Venomasa</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="notfound-box">
+      <h1 class="notfound-code">404.</h1>
+      <p class="notfound-msg">No alarms and no surprises &mdash; just a route that isn't here.</p>
+      <a class="home-btn" href="index.html">&larr; Back to front page</a>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
