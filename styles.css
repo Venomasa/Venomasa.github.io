@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Venomasa — Editorial / Neo-Brutalist Zine Design System
+   Venomasa: Editorial / Neo-Brutalist Zine Design System
    Plain CSS, zero build tools, light-dark() with full prefers-color-scheme fallback.
    ========================================================================== */
 
@@ -304,7 +304,7 @@ img {
 }
 
 /* ==========================================================================
-   Site Header — Single compact hairline bar
+   Site Header: Single compact hairline bar
    ========================================================================== */
 .site-header {
   width: 100%;
@@ -403,7 +403,7 @@ img {
   color: var(--signal-text);
 }
 
-/* Theme toggle button — CSS-driven icon branching matching resolved scheme */
+/* Theme toggle button: CSS-driven icon branching matching resolved scheme */
 .theme-toggle {
   width: 2.35rem;
   height: 2.35rem;
@@ -489,7 +489,7 @@ img {
 }
 
 /* ==========================================================================
-   Hero — Asymmetric Zine Poster Composition
+   Hero: Asymmetric Zine Poster Composition
    ========================================================================== */
 .hero {
   display: grid;
@@ -898,7 +898,7 @@ img {
 }
 
 /* ==========================================================================
-   Projects Section — Flush 2px Hairline Print-Ink Grid
+   Projects Section: Flush 2px Hairline Print-Ink Grid
    ========================================================================== */
 .projects-section {
   margin-top: clamp(4.25rem, 9vw, 7.5rem);
@@ -1318,7 +1318,7 @@ img {
 }
 
 /* ==========================================================================
-   Colophon — Single tight editorial line (no bloated SaaS footer)
+   Colophon: Single tight editorial line (no bloated SaaS footer)
    ========================================================================== */
 .colophon {
   margin-top: clamp(3rem, 6vw, 4.5rem);
