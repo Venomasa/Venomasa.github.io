@@ -162,7 +162,7 @@
       const shown = Array.from(archiveCards).filter((c) => !c.hidden);
       archiveCards.forEach((c) => c.classList.remove('is-span-full'));
       if (shown.length % 2 === 1) {
-        shown[shown.length - 1].classList.add('is-span-full');
+        shown[0].classList.add('is-span-full');
       }
     };
     syncSpan();

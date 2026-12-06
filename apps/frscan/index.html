@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem("color-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+  <title>Frscan / Venomasa Apps</title>
+  <meta name="description" content="Download Frscan v1.0.0 APK (2.8 MB): lightweight offline Android document scanner in Kotlin & Jetpack Compose with no ads and zero internet permission.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-release-repo="Frscan" style="--app-accent: #1e40af; --app-accent-ink: #f8fafc;">
+  <div class="paper-grain" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-mark" href="/">
+        <span class="reg-dot" aria-hidden="true"></span>
+        <span>Venomasa</span>
+        <span class="brand-sub">/ workshop</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="/work/">Apps</a>
+        <a class="nav-link" href="https://github.com/Venomasa" target="_blank" rel="noopener noreferrer">
+          GitHub
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+          </svg>
+        </a>
+        <button type="button" class="theme-toggle" data-theme-toggle>
+          <span class="theme-toggle-ring">
+            <span class="theme-opt-light">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+              </svg>
+              <span class="sr-only">Switch to light theme</span>
+            </span>
+            <span class="theme-opt-dark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+              <span class="sr-only">Switch to dark theme</span>
+            </span>
+          </span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell">
+    <nav class="store-crumb" aria-label="Breadcrumb">
+      <a href="/work/">&larr; All Apps</a>
+      <span>apps / frscan</span>
+    </nav>
+
+    <section class="store-hero">
+      <div class="store-identity">
+        <img class="store-icon" src="/assets/apps/frscan/icon.svg" width="108" height="108" alt="Frscan app icon">
+        <div>
+          <h1 class="store-title">Frscan</h1>
+          <p class="store-dev">Venomasa &middot; Android App</p>
+          <p class="store-tagline">Offline Android document scanner in 2.81 MB with no ads, no accounts, and zero internet permission.</p>
+        </div>
+      </div>
+
+      <div class="store-actions">
+        <a class="btn-download" data-rel-download="primary" data-label-prefix="Download APK" href="https://github.com/Venomasa/Frscan/releases/download/v1.0.0/Frscan-v1.0.0.apk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true">
+            <path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/>
+          </svg>
+          <span data-rel-btn-label>Download APK (2.8 MB)</span>
+        </a>
+        <div class="store-secondary-row">
+          <a class="btn-secondary" href="https://github.com/Venomasa/Frscan/releases" target="_blank" rel="noopener noreferrer">
+            <span>Releases</span>
+          </a>
+          <a class="btn-secondary" href="https://github.com/Venomasa/Frscan" target="_blank" rel="noopener noreferrer">
+            <span>GitHub</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M5.5 4.5h6v6"/>
+            </svg>
+          </a>
+        </div>
+        <span class="download-meta" data-rel-meta data-meta-suffix="Android 7.0+ (API 24+) · Zero Internet Permission">v1.0.0 &middot; Android 7.0+ (API 24+) &middot; Zero Internet Permission</span>
+      </div>
+    </section>
+
+    <div class="store-stats" role="list" aria-label="App specifications">
+      <div class="store-stat-cell" role="listitem">
+        <span class="store-stat-label">Version</span>
+        <span class="store-stat-value" data-rel-version>v1.0.0</span>
+      </div>
+      <div class="store-stat-cell" role="listitem">
+        <span class="store-stat-label">APK Size</span>
+        <span class="store-stat-value" data-rel-size="primary">2.8 MB</span>
+      </div>
+      <div class="store-stat-cell" role="listitem">
+        <span class="store-stat-label">Platform</span>
+        <span class="store-stat-value">Android 7.0+</span>
+      </div>
+      <div class="store-stat-cell" role="listitem">
+        <span class="store-stat-label">Privacy</span>
+        <span class="store-stat-value">Offline &middot; No Ads</span>
+      </div>
+    </div>
+
+    <section class="gallery-section" aria-labelledby="shots-heading">
+      <div class="gallery-head">
+        <h2 id="shots-heading" class="store-section-title">Screenshots</h2>
+        <div class="gallery-controls">
+          <button type="button" class="gallery-nav-btn" data-gallery-prev aria-label="Scroll screenshots left">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+          </button>
+          <button type="button" class="gallery-nav-btn" data-gallery-next aria-label="Scroll screenshots right">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="gallery-strip is-portrait" data-gallery-strip>
+        <button type="button" class="shot-card" data-shot-src="/assets/apps/frscan/shot-1.jpg" data-shot-alt="Frscan home screen with folder filters, scanned documents grid, and Scan / ID Card / Import actions">
+          <img src="/assets/apps/frscan/shot-1.jpg" alt="Frscan home screen with folder filters, scanned documents grid, and Scan / ID Card / Import actions" loading="eager">
+          <span class="shot-zoom-tag" aria-hidden="true">Expand</span>
+        </button>
+        <button type="button" class="shot-card" data-shot-src="/assets/apps/frscan/shot-2.jpg" data-shot-alt="Document editor with auto 4-corner perspective crop handles and print-ready color filters">
+          <img src="/assets/apps/frscan/shot-2.jpg" alt="Document editor with auto 4-corner perspective crop handles and print-ready color filters" loading="lazy">
+          <span class="shot-zoom-tag" aria-hidden="true">Expand</span>
+        </button>
+        <button type="button" class="shot-card" data-shot-src="/assets/apps/frscan/shot-3.jpg" data-shot-alt="PDF export sheet with target file-size compression presets and diagonal protective watermarks">
+          <img src="/assets/apps/frscan/shot-3.jpg" alt="PDF export sheet with target file-size compression presets and diagonal protective watermarks" loading="lazy">
+          <span class="shot-zoom-tag" aria-hidden="true">Expand</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="store-body">
+      <div>
+        <section class="store-block">
+          <h2 class="store-section-title">About this app</h2>
+          <p class="store-prose">Frscan is a fast, private Android document scanner written from scratch in Kotlin and Jetpack Compose. It packs smart document scanning, 4-corner perspective cropping, ID card A4 composition, and exact target-size PDF export into a 2.81 MB APK that requests zero internet permission.</p>
+        </section>
+
+        <section class="store-block">
+          <h2 class="store-section-title">Key features</h2>
+          <ul class="feature-list">
+            <li><strong>Document Scanning &amp; Direct Camera:</strong> Google ML Kit Document Scanner with automatic fallback and a portrait-locked Direct Camera mode that prevents accidental 180-degree flips on flat desks.</li>
+            <li><strong>Edge Detection &amp; 4-Corner Crop:</strong> Hybrid Sobel and background-contrast edge detector pre-snaps 4 perspective corners when shooting or importing from the gallery.</li>
+            <li><strong>ID Card A4 Mode:</strong> Captures front and back sides and arranges both cleanly onto a single print-ready A4 sheet preserving ISO/IEC 7810 ID-1 proportions.</li>
+            <li><strong>Exact Target-Size PDF Compression:</strong> Pure-Kotlin PDF 1.4 writer with stepped compression presets for under 500 KB, 1 MB, 2 MB, or any custom KB budget.</li>
+            <li><strong>Protective Diagonal Watermarks:</strong> Tile customizable diagonal text across sensitive documents with native HarfBuzz Arabic RTL and Latin shaping.</li>
+            <li><strong>Import &amp; Merge PDFs:</strong> Render existing PDFs locally via PdfRenderer to compress, watermark, reorder, or merge multiple documents into one.</li>
+            <li><strong>Biometric App Lock &amp; Bilingual UI:</strong> Optional fingerprint or device PIN lock, Home Screen shortcuts, full Arabic (RTL) and English (LTR) support, and light/dark/system themes.</li>
+          </ul>
+        </section>
+
+        <section class="store-block">
+          <h2 class="store-section-title">What's new</h2>
+          <div class="whats-new-box">
+            <div class="whats-new-ver" data-rel-whats-new-ver>Release v1.0.0 &middot; Dec 6, 2026</div>
+            <p class="store-prose" data-rel-whats-new-body style="font-size:1.05rem;margin-top:0.45rem;">First public release of Frscan with ML Kit scanning, portrait-locked Direct Camera, Sobel edge detection, ID card A4 mode, target-size PDF export, Arabic/Latin watermarks, PDF import/merge, and biometric lock.</p>
+          </div>
+        </section>
+      </div>
+
+      <aside class="store-sidebar">
+        <div class="info-panel">
+          <div class="info-panel-head">App Info</div>
+          <dl class="info-rows">
+            <div class="info-row"><dt>Version</dt><dd data-rel-version-plain>1.0.0</dd></div>
+            <div class="info-row"><dt>Updated</dt><dd data-rel-date>Dec 6, 2026</dd></div>
+            <div class="info-row"><dt>Package</dt><dd data-rel-size="primary" data-size-prefix="Frscan APK (" data-size-suffix=")">Frscan APK (2.8 MB)</dd></div>
+            <div class="info-row"><dt>Stack</dt><dd>Kotlin, Jetpack Compose</dd></div>
+            <div class="info-row"><dt>Mode</dt><dd>Offline (No Internet Perm)</dd></div>
+            <div class="info-row"><dt>License</dt><dd>MIT</dd></div>
+          </dl>
+        </div>
+
+        <div class="info-panel">
+          <div class="info-panel-head">More Apps by Venomasa</div>
+          <div class="other-apps-list">
+            <a class="other-app-link" href="/apps/biometric-excel-exporter/">
+              <img src="/assets/apps/biometric-excel-exporter/icon.svg" width="34" height="34" alt="">
+              <div>
+                <div class="other-app-name">BiometricExcelExporter</div>
+                <div class="other-app-meta" data-repo-latest-ver="BiometricExcelExporter" data-ver-template="Desktop App · {ver}">Desktop App &middot; v1.0.0</div>
+              </div>
+            </a>
+            <a class="other-app-link" href="/apps/wallpaper-studio/">
+              <img src="/assets/apps/wallpaper-studio/icon.png" width="34" height="34" alt="">
+              <div>
+                <div class="other-app-name">WallpaperStudio</div>
+                <div class="other-app-meta" data-repo-latest-ver="WallpaperStudio" data-ver-template="Desktop App · {ver}">Desktop App &middot; v0.3.7</div>
+              </div>
+            </a>
+            <a class="other-app-link" href="/apps/misaha/">
+              <img src="/assets/apps/misaha/icon.png" width="34" height="34" alt="">
+              <div>
+                <div class="other-app-name">misaha (&#x645;&#x650;&#x633;&#x64E;&#x627;&#x62D;&#x64E;&#x629;)</div>
+                <div class="other-app-meta" data-repo-latest-ver="misaha" data-ver-template="Android App · {ver}">Android App &middot; v1.5.0</div>
+              </div>
+            </a>
+            <a class="other-app-link" href="/apps/league-of-customs/">
+              <img src="/assets/apps/league-of-customs/icon.png" width="34" height="34" alt="">
+              <div>
+                <div class="other-app-name">League of Customs</div>
+                <div class="other-app-meta" data-repo-latest-ver="League-of-Customs" data-ver-template="Desktop App · {ver}">Desktop App &middot; v0.7.1</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="colophon">
+      <span><a href="/work/">&larr; Back to all apps</a></span>
+      <div class="colophon-links">
+        <a href="/">Front page</a>
+        <a href="https://github.com/Venomasa/Frscan/releases" target="_blank" rel="noopener noreferrer">All releases</a>
+      </div>
+    </footer>
+  </main>
+
+  <dialog class="lightbox-dialog" closedby="any" data-lightbox aria-label="Screenshot preview">
+    <div class="lightbox-bar">
+      <span data-lightbox-counter>1 / 3</span>
+      <div class="lightbox-actions">
+        <button type="button" class="lightbox-btn" data-lightbox-prev aria-label="Previous screenshot">&larr;</button>
+        <button type="button" class="lightbox-btn" data-lightbox-next aria-label="Next screenshot">&rarr;</button>
+        <button type="button" class="lightbox-btn" data-lightbox-close aria-label="Close preview">ESC / &times;</button>
+      </div>
+    </div>
+    <div class="lightbox-stage">
+      <img src="" alt="" data-lightbox-img>
+      <p class="lightbox-caption" data-lightbox-caption></p>
+    </div>
+  </dialog>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

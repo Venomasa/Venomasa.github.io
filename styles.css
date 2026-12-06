@@ -941,13 +941,22 @@ img {
   text-decoration: underline;
 }
 
-/* Hairline Grid (2x2 balanced showcase for 4 flagship apps) */
+/* Hairline Grid (Featured #1 full-width + 2x2 showcase for 5 flagship apps) */
 .project-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   background: var(--ink);
   border: var(--border-thick);
   gap: 2px;
+}
+
+.card-featured {
+  grid-column: 1 / -1;
+  min-height: 14.5rem;
+}
+
+.card-featured .card-desc {
+  max-width: 68ch;
 }
 
 .project-card {
@@ -980,6 +989,7 @@ img {
 .card-cobalt  { --card-bg: #2450be; --card-ink: #f4efe2; --card-sub: #d8e4ff; }
 .card-brick   { --card-bg: #b83c1c; --card-ink: #f7f2e8; --card-sub: #f6d9cf; }
 .card-teal    { --card-bg: #136874; --card-ink: #f4efe2; --card-sub: #d1eff3; }
+.card-slate   { --card-bg: #0f172a; --card-ink: #f8fafc; --card-sub: #cbd5e1; }
 .card-bone    { --card-bg: var(--card-bone-bg); --card-ink: var(--card-bone-ink); --card-sub: color-mix(in srgb, var(--card-bone-ink) 74%, transparent); }
 
 /* Protruding Tactile Hardware / Print Tabs breaking the top border */
@@ -1038,6 +1048,24 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+}
+
+.card-top-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.card-inline-ver {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 0.14rem 0.44rem;
+  border: 1.5px solid color-mix(in srgb, var(--card-ink) 55%, transparent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--card-ink);
+  white-space: nowrap;
 }
 
 .card-lang {
