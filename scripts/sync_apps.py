@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
 Synchronize release metadata, download URLs, file sizes, release summaries,
-and latest commit info from Venomasa's app repositories into data/apps.json
-and the static HTML pages. Idempotent: produces zero diff when nothing changed.
+and latest commit info from Venomasa's app repositories into data/apps.json.
+HTML pages stay completely free of hardcoded versions and hydrate dynamically
+from /data/apps.json + live GitHub API conditional ETag requests.
 """
 
 from __future__ import annotations
 
-import html
 import json
 import os
 import re
@@ -20,25 +20,33 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = ROOT / "data" / "apps.json"
 
-APPS: Dict[str, str] = {
-    "Frscan": "apps/frscan/index.html",
-    "BiometricExcelExporter": "apps/biometric-excel-exporter/index.html",
-    "WallpaperStudio": "apps/wallpaper-studio/index.html",
-    "misaha": "apps/misaha/index.html",
-    "League-of-Customs": "apps/league-of-customs/index.html",
-}
-
-HTML_FILES: List[Path] = [
-    ROOT / "index.html",
-    ROOT / "work" / "index.html",
-    *(ROOT / rel_path for rel_path in APPS.values()),
+REPOS: List[str] = [
+    "Frscan",
+    "BiometricExcelExporter",
+    "WallpaperStudio",
+    "misaha",
+    "League-of-Customs",
 ]
+
+DEFAULT_FALLBACKS: Dict[str, Dict[str, Any]] = {
+    "BiometricExcelExporter": {
+        "release": {
+            "tag": "v1.0.0",
+            "publishedAt": "",
+            "dateFormatted": "",
+            "summary": "Standalone Windows release featuring Fox HR dark two-screen interface, subnet device discovery, built-in mock data generator, and automated Windows EXE packaging.",
+            "primaryUrl": "https://github.com/Venomasa/BiometricExcelExporter/releases/latest",
+            "primaryBytes": 0,
+            "primarySize": "",
+        }
+    }
+}
 
 
 def api_get(url: str, token: Optional[str]) -> Any:
     headers = {
         "Accept": "application/vnd.github+json",
-        "User-Agent": "Venomasa-Site-Sync/1.0",
+        "User-Agent": "Venomasa-Site-Sync/2.0",
     }
     if token:
         headers["Authorization"] = f"Bearer {token}"
@@ -150,7 +158,7 @@ def build_repo_entry(repo: str, token: Optional[str], prev_entry: Optional[Dict[
     rel_raw = api_get(f"https://api.github.com/repos/Venomasa/{repo}/releases/latest", token)
     commits_raw = api_get(f"https://api.github.com/repos/Venomasa/{repo}/commits?per_page=1", token)
 
-    entry: Dict[str, Any] = dict(prev_entry or {})
+    entry: Dict[str, Any] = dict(prev_entry or DEFAULT_FALLBACKS.get(repo) or {})
 
     if isinstance(rel_raw, dict) and rel_raw.get("tag_name"):
         tag = str(rel_raw["tag_name"])
@@ -193,185 +201,6 @@ def build_repo_entry(repo: str, token: Optional[str], prev_entry: Optional[Dict[
     return entry if entry else None
 
 
-def esc_text(val: str) -> str:
-    return html.escape(val, quote=False)
-
-
-def esc_attr(val: str) -> str:
-    return html.escape(val, quote=True)
-
-
-def replace_attr_href(tag_open: str, new_href: str) -> str:
-    if re.search(r'\bhref="[^"]*"', tag_open):
-        return re.sub(r'\bhref="[^"]*"', f'href="{esc_attr(new_href)}"', tag_open, count=1)
-    return tag_open[:-1] + f' href="{esc_attr(new_href)}">'
-
-
-def update_simple_element(doc: str, tag: str, attr_name: str, new_text: str) -> str:
-    pattern = re.compile(rf'(<{tag}\b[^>]*\b{re.escape(attr_name)}\b[^>]*>)(.*?)(</{tag}>)', re.DOTALL)
-    return pattern.sub(lambda m: m.group(1) + esc_text(new_text) + m.group(3), doc)
-
-
-def update_store_html(content: str, entry: Dict[str, Any]) -> str:
-    rel = entry.get("release") or {}
-    commit = entry.get("commit") or {}
-
-    if rel.get("tag"):
-        tag = rel["tag"]
-        plain_ver = re.sub(r"^v", "", tag, flags=re.I)
-        date_str = rel.get("dateFormatted") or ""
-        primary_url = rel.get("primaryUrl") or ""
-        primary_size = rel.get("primarySize") or ""
-        secondary_url = rel.get("secondaryUrl") or ""
-        secondary_size = rel.get("secondarySize") or ""
-        summary = rel.get("summary") or ""
-
-        content = update_simple_element(content, "span", "data-rel-version", tag)
-        content = update_simple_element(content, "dd", "data-rel-version-plain", plain_ver)
-        if date_str:
-            content = update_simple_element(content, "dd", "data-rel-date", date_str)
-
-        if primary_size:
-            def repl_primary_size(m: re.Match) -> str:
-                open_tag = m.group(1)
-                p_m = re.search(r'data-size-prefix="([^"]*)"', open_tag)
-                s_m = re.search(r'data-size-suffix="([^"]*)"', open_tag)
-                prefix = p_m.group(1) if p_m else ""
-                suffix = s_m.group(1) if s_m else ""
-                return open_tag + esc_text(f"{prefix}{primary_size}{suffix}") + m.group(3)
-
-            content = re.sub(
-                r'(<(?:dd|span)\b[^>]*\bdata-rel-size="primary"[^>]*>)(.*?)(</(?:dd|span)>)',
-                repl_primary_size,
-                content,
-                flags=re.DOTALL,
-            )
-
-        if secondary_size:
-            content = re.sub(
-                r'(<(?:dd|span)\b[^>]*\bdata-rel-size="secondary"[^>]*>)(.*?)(</(?:dd|span)>)',
-                lambda m: m.group(1) + esc_text(secondary_size) + m.group(3),
-                content,
-                flags=re.DOTALL,
-            )
-
-        if primary_url:
-            def repl_primary_dl(m: re.Match) -> str:
-                open_tag = replace_attr_href(m.group(1), primary_url)
-                inner = m.group(2)
-                lp = re.search(r'data-label-prefix="([^"]*)"', open_tag)
-                if lp:
-                    label_text = f"{lp.group(1)} ({primary_size})" if primary_size else f"{lp.group(1)} {tag}"
-                    inner = re.sub(
-                        r'(<span\b[^>]*\bdata-rel-btn-label\b[^>]*>)(.*?)(</span>)',
-                        lambda sm: sm.group(1) + esc_text(label_text) + sm.group(3),
-                        inner,
-                        flags=re.DOTALL,
-                    )
-                return open_tag + inner + m.group(3)
-
-            content = re.sub(
-                r'(<a\b[^>]*\bdata-rel-download="primary"[^>]*>)(.*?)(</a>)',
-                repl_primary_dl,
-                content,
-                flags=re.DOTALL,
-            )
-
-        if secondary_url:
-            content = re.sub(
-                r'(<a\b[^>]*\bdata-rel-download="secondary"[^>]*>)',
-                lambda m: replace_attr_href(m.group(1), secondary_url),
-                content,
-            )
-
-        def repl_meta(m: re.Match) -> str:
-            open_tag = m.group(1)
-            suf_m = re.search(r'data-meta-suffix="([^"]*)"', open_tag)
-            suffix = suf_m.group(1) if suf_m else ""
-            txt = f"{tag} \u00B7 {suffix}" if suffix else tag
-            return open_tag + esc_text(txt) + m.group(3)
-
-        content = re.sub(
-            r'(<span\b[^>]*\bdata-rel-meta\b[^>]*>)(.*?)(</span>)',
-            repl_meta,
-            content,
-            flags=re.DOTALL,
-        )
-
-        wn_ver = f"Release {tag} \u00B7 {date_str}" if date_str else f"Release {tag}"
-        content = update_simple_element(content, "div", "data-rel-whats-new-ver", wn_ver)
-
-        if summary:
-            content = update_simple_element(content, "p", "data-rel-whats-new-body", summary)
-
-    if commit.get("sha") and commit.get("url"):
-        sha = commit["sha"]
-        c_url = commit["url"]
-        c_date = commit.get("dateFormatted") or ""
-        c_msg = commit.get("message") or ""
-        link_label = f"{sha} \u00B7 {c_date}" if c_date else sha
-
-        def repl_commit_link(m: re.Match) -> str:
-            open_tag = replace_attr_href(m.group(1), c_url)
-            return open_tag + esc_text(link_label) + m.group(3)
-
-        content = re.sub(
-            r'(<a\b[^>]*\bdata-commit-link\b[^>]*>)(.*?)(</a>)',
-            repl_commit_link,
-            content,
-            flags=re.DOTALL,
-        )
-
-        def repl_commit_bar(m: re.Match) -> str:
-            open_tag = re.sub(r"\s+hidden\b", "", m.group(1))
-            inner = m.group(2)
-            inner = re.sub(
-                r'(<a\b[^>]*\bdata-commit-msg-link\b[^>]*>)',
-                lambda am: replace_attr_href(am.group(1), c_url),
-                inner,
-            )
-            inner = update_simple_element(inner, "code", "data-commit-sha", sha)
-            inner = update_simple_element(inner, "span", "data-commit-msg", c_msg)
-            return open_tag + inner + m.group(3)
-
-        content = re.sub(
-            r'(<p\b[^>]*\bdata-commit-bar\b[^>]*>)(.*?)(</p>)',
-            repl_commit_bar,
-            content,
-            flags=re.DOTALL,
-        )
-
-    return content
-
-
-def update_compact_badges(content: str, apps_data: Dict[str, Any]) -> str:
-    def repl_badge(m: re.Match) -> str:
-        open_tag = m.group(1)
-        repo_m = re.search(r'data-repo-latest-ver="([^"]*)"', open_tag)
-        if not repo_m:
-            return m.group(0)
-        repo = repo_m.group(1)
-        entry = apps_data.get(repo) or {}
-        rel = entry.get("release") or {}
-        tag = rel.get("tag")
-        if not tag:
-            return m.group(0)
-        size_str = rel.get("primarySize") or ""
-        tpl_m = re.search(r'data-ver-template="([^"]*)"', open_tag)
-        if tpl_m:
-            txt = tpl_m.group(1).replace("{ver}", tag).replace("{size}", size_str)
-        else:
-            txt = tag
-        return open_tag + esc_text(txt) + m.group(3)
-
-    return re.sub(
-        r'(<(?:span|div)\b[^>]*\bdata-repo-latest-ver="[^"]*"[^>]*>)(.*?)(</(?:span|div)>)',
-        repl_badge,
-        content,
-        flags=re.DOTALL,
-    )
-
-
 def main() -> None:
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
 
@@ -385,7 +214,7 @@ def main() -> None:
     prev_apps = prev_manifest.get("apps") if isinstance(prev_manifest.get("apps"), dict) else {}
     apps_data: Dict[str, Any] = {}
 
-    for repo in APPS:
+    for repo in REPOS:
         entry = build_repo_entry(repo, token, prev_apps.get(repo))
         if entry:
             apps_data[repo] = entry
@@ -395,25 +224,8 @@ def main() -> None:
     if not MANIFEST_PATH.exists() or MANIFEST_PATH.read_text(encoding="utf-8") != new_manifest:
         MANIFEST_PATH.write_text(new_manifest, encoding="utf-8")
         print(f"[updated] {MANIFEST_PATH.relative_to(ROOT)}")
-
-    for repo, rel_path in APPS.items():
-        path = ROOT / rel_path
-        if not path.exists() or repo not in apps_data:
-            continue
-        original = path.read_text(encoding="utf-8")
-        updated = update_store_html(original, apps_data[repo])
-        if updated != original:
-            path.write_text(updated, encoding="utf-8")
-            print(f"[updated] {rel_path}")
-
-    for path in HTML_FILES:
-        if not path.exists():
-            continue
-        original = path.read_text(encoding="utf-8")
-        updated = update_compact_badges(original, apps_data)
-        if updated != original:
-            path.write_text(updated, encoding="utf-8")
-            print(f"[updated badges] {path.relative_to(ROOT)}")
+    else:
+        print("[unchanged] data/apps.json")
 
 
 if __name__ == "__main__":

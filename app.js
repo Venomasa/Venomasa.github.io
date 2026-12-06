@@ -273,16 +273,20 @@
   }
 
   /* -----------------------------------------------------------------------
-     7. Automatic GitHub Releases & Commits live sync
-        1) Reads baked /data/apps.json immediately (zero rate-limit baseline)
-        2) Refreshes live from GitHub API (10-min sessionStorage cache) so new
-           releases and commits show up right away without waiting for rebuild.
+     7. Automatic GitHub Releases & Commits live sync (ETag on every load)
+        1) Instant 0ms paint from localStorage (never caches null/errors)
+        2) Fallback baseline from /data/apps.json (never overwrites newer data)
+        3) Conditional GET on every page load using If-None-Match ETag (304 Not
+           Modified costs 0 GitHub rate-limit quota; 200 OK updates immediately)
      ----------------------------------------------------------------------- */
-  const REL_TTL = 10 * 60 * 1000;
-  const relCacheKey = (repo) => `venomasa-rel-v2:${repo}`;
-  const commitCacheKey = (repo) => `venomasa-commit-v1:${repo}`;
+  const relStorageKey = (repo) => `venomasa-rel-etag-v3:${repo}`;
+  const commitStorageKey = (repo) => `venomasa-commit-etag-v3:${repo}`;
   const inFlightRel = new Map();
   const inFlightCommit = new Map();
+  const appliedReleaseTs = new Map();
+  const appliedCommitTs = new Map();
+  const liveRelApplied = new Set();
+  const liveCommitApplied = new Set();
   let manifestPromise = null;
 
   function formatBytes(bytes) {
@@ -316,6 +320,36 @@
 
   function isSafeGitHubUrl(url) {
     return typeof url === 'string' && /^https:\/\/github\.com\/Venomasa\//i.test(url);
+  }
+
+  function parseEpoch(iso) {
+    if (!iso) return 0;
+    const t = Date.parse(iso);
+    return Number.isFinite(t) ? t : 0;
+  }
+
+  function isNewerDate(candidateIso, currentIso) {
+    if (!currentIso) return true;
+    const candMs = parseEpoch(candidateIso);
+    const currMs = parseEpoch(currentIso);
+    if (candMs === 0) return currMs === 0;
+    return candMs >= currMs;
+  }
+
+  function readStoredRecord(key) {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(key) || 'null');
+      return parsed && typeof parsed === 'object' && parsed.data ? parsed : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function writeStoredRecord(key, etag, data) {
+    if (!data) return;
+    try {
+      localStorage.setItem(key, JSON.stringify({ etag: etag || '', data }));
+    } catch { /* ignore */ }
   }
 
   function pickReleaseAssets(assets) {
@@ -381,84 +415,104 @@
     return manifestPromise;
   }
 
-  function fetchLatestRelease(repo) {
-    if (!repo) return Promise.resolve(null);
-    try {
-      const cached = JSON.parse(sessionStorage.getItem(relCacheKey(repo)) || 'null');
-      if (cached && Date.now() - cached.ts < REL_TTL) {
-        return Promise.resolve(cached.data);
-      }
-    } catch { /* ignore */ }
+  function fetchGitHubWithEtag(url, storageKey, transform) {
+    const stored = readStoredRecord(storageKey);
+    const headers = { Accept: 'application/vnd.github+json' };
+    if (stored && stored.etag) {
+      headers['If-None-Match'] = stored.etag;
+    }
 
-    if (inFlightRel.has(repo)) return inFlightRel.get(repo);
-
-    const p = fetch(`https://api.github.com/repos/Venomasa/${encodeURIComponent(repo)}/releases/latest`, {
-      headers: { Accept: 'application/vnd.github+json' },
-    })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((rel) => {
-        const data = rel && rel.tag_name
-          ? {
-              tag: rel.tag_name,
-              name: rel.name || '',
-              body: rel.body || '',
-              publishedAt: rel.published_at || '',
-              htmlUrl: rel.html_url || '',
-              assets: Array.isArray(rel.assets)
-                ? rel.assets.map((a) => ({
-                    name: a.name,
-                    size: a.size,
-                    browser_download_url: a.browser_download_url,
-                  }))
-                : [],
-            }
-          : null;
-        try {
-          sessionStorage.setItem(relCacheKey(repo), JSON.stringify({ ts: Date.now(), data }));
-        } catch { /* ignore */ }
-        return data;
+    return fetch(url, { cache: 'no-store', headers })
+      .then((res) => {
+        if (res.status === 304 && stored && stored.data) {
+          return stored.data;
+        }
+        if (!res.ok) return null;
+        return res.json().then((json) => {
+          const data = transform(json);
+          if (!data) return null;
+          const etag = res.headers.get('ETag') || '';
+          writeStoredRecord(storageKey, etag, data);
+          return data;
+        });
       })
       .catch(() => null);
+  }
 
+  function transformReleaseJson(rel) {
+    if (!rel || !rel.tag_name) return null;
+    return {
+      tag: rel.tag_name,
+      name: rel.name || '',
+      body: rel.body || '',
+      publishedAt: rel.published_at || '',
+      htmlUrl: rel.html_url || '',
+      assets: Array.isArray(rel.assets)
+        ? rel.assets.map((a) => ({
+            name: a.name,
+            size: a.size,
+            browser_download_url: a.browser_download_url,
+          }))
+        : [],
+    };
+  }
+
+  function transformCommitJson(list) {
+    const c = Array.isArray(list) && list[0] ? list[0] : null;
+    const sha = c && c.sha ? String(c.sha).slice(0, 7) : '';
+    const url = c && isSafeGitHubUrl(c.html_url) ? c.html_url : '';
+    if (!sha || !url) return null;
+    const msg = c && c.commit ? cleanCommitMessage(c.commit.message) : '';
+    const date = c && c.commit && c.commit.committer ? c.commit.committer.date : '';
+    return { sha, url, message: msg, date };
+  }
+
+  function fetchLatestRelease(repo) {
+    if (!repo) return Promise.resolve(null);
+    if (inFlightRel.has(repo)) return inFlightRel.get(repo);
+    const p = fetchGitHubWithEtag(
+      `https://api.github.com/repos/Venomasa/${encodeURIComponent(repo)}/releases/latest`,
+      relStorageKey(repo),
+      transformReleaseJson
+    );
     inFlightRel.set(repo, p);
     return p;
   }
 
   function fetchLatestCommit(repo) {
     if (!repo) return Promise.resolve(null);
-    try {
-      const cached = JSON.parse(sessionStorage.getItem(commitCacheKey(repo)) || 'null');
-      if (cached && Date.now() - cached.ts < REL_TTL) {
-        return Promise.resolve(cached.data);
-      }
-    } catch { /* ignore */ }
-
     if (inFlightCommit.has(repo)) return inFlightCommit.get(repo);
-
-    const p = fetch(`https://api.github.com/repos/Venomasa/${encodeURIComponent(repo)}/commits?per_page=1`, {
-      headers: { Accept: 'application/vnd.github+json' },
-    })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((list) => {
-        const c = Array.isArray(list) && list[0] ? list[0] : null;
-        const sha = c && c.sha ? String(c.sha).slice(0, 7) : '';
-        const url = c && isSafeGitHubUrl(c.html_url) ? c.html_url : '';
-        const msg = c && c.commit ? cleanCommitMessage(c.commit.message) : '';
-        const date = c && c.commit && c.commit.committer ? c.commit.committer.date : '';
-        const data = sha && url ? { sha, url, message: msg, date } : null;
-        try {
-          sessionStorage.setItem(commitCacheKey(repo), JSON.stringify({ ts: Date.now(), data }));
-        } catch { /* ignore */ }
-        return data;
-      })
-      .catch(() => null);
-
+    const p = fetchGitHubWithEtag(
+      `https://api.github.com/repos/Venomasa/${encodeURIComponent(repo)}/commits?per_page=1`,
+      commitStorageKey(repo),
+      transformCommitJson
+    );
     inFlightCommit.set(repo, p);
     return p;
   }
 
-  function applyReleaseToStorePage(rel) {
-    if (!rel || !rel.tag) return;
+  function canApplyRelease(repo, rel, source) {
+    if (!rel || !rel.tag) return false;
+    if (source === 'manifest' && liveRelApplied.has(repo)) return false;
+    const currentTs = appliedReleaseTs.get(repo);
+    if (!isNewerDate(rel.publishedAt || '', currentTs || '')) return false;
+    appliedReleaseTs.set(repo, rel.publishedAt || currentTs || '');
+    if (source === 'live') liveRelApplied.add(repo);
+    return true;
+  }
+
+  function canApplyCommit(repo, commit, source) {
+    if (!commit || !commit.sha || !isSafeGitHubUrl(commit.url)) return false;
+    if (source === 'manifest' && liveCommitApplied.has(repo)) return false;
+    const currentTs = appliedCommitTs.get(repo);
+    if (!isNewerDate(commit.date || '', currentTs || '')) return false;
+    appliedCommitTs.set(repo, commit.date || currentTs || '');
+    if (source === 'live') liveCommitApplied.add(repo);
+    return true;
+  }
+
+  function applyReleaseToStorePage(repo, rel, source) {
+    if (!canApplyRelease(repo, rel, source)) return;
     const tag = rel.tag;
     const plainVer = tag.replace(/^v/i, '');
     const dateStr = rel.dateFormatted || formatIsoDate(rel.publishedAt);
@@ -532,8 +586,8 @@
     }
   }
 
-  function applyCommitToStorePage(commit) {
-    if (!commit || !commit.sha || !isSafeGitHubUrl(commit.url)) return;
+  function applyCommitToStorePage(repo, commit, source) {
+    if (!canApplyCommit(repo, commit, source)) return;
     const dateStr = commit.dateFormatted || formatIsoDate(commit.date);
 
     document.querySelectorAll('[data-commit-link]').forEach((a) => {
@@ -552,7 +606,7 @@
     });
   }
 
-  function applyCompactVersion(repo, rel) {
+  function renderCompactVersion(repo, rel) {
     if (!rel || !rel.tag) return;
     const picked = rel.primarySize ? null : pickReleaseAssets(rel.assets);
     const sizeStr = rel.primarySize || (picked && picked.primary ? formatBytes(picked.primary.size) : '');
@@ -571,28 +625,54 @@
   /* Hydrate active store detail page (<body data-release-repo="...">) */
   const activeRepo = document.body.getAttribute('data-release-repo');
   if (activeRepo) {
+    const storedRel = readStoredRecord(relStorageKey(activeRepo));
+    if (storedRel) applyReleaseToStorePage(activeRepo, storedRel.data, 'cache');
+
+    const storedCommit = readStoredRecord(commitStorageKey(activeRepo));
+    if (storedCommit) applyCommitToStorePage(activeRepo, storedCommit.data, 'cache');
+
     loadBakedManifest().then((manifest) => {
       const entry = manifest && manifest.apps ? manifest.apps[activeRepo] : null;
-      if (entry && entry.release) applyReleaseToStorePage(entry.release);
-      if (entry && entry.commit) applyCommitToStorePage(entry.commit);
+      if (entry && entry.release) applyReleaseToStorePage(activeRepo, entry.release, 'manifest');
+      if (entry && entry.commit) applyCommitToStorePage(activeRepo, entry.commit, 'manifest');
     });
-    fetchLatestRelease(activeRepo).then(applyReleaseToStorePage);
-    fetchLatestCommit(activeRepo).then(applyCommitToStorePage);
+
+    fetchLatestRelease(activeRepo).then((rel) => applyReleaseToStorePage(activeRepo, rel, 'live'));
+    fetchLatestCommit(activeRepo).then((commit) => applyCommitToStorePage(activeRepo, commit, 'live'));
   }
 
   /* Hydrate compact version tags across cards, archive, and sidebar links */
   const versionNodes = Array.from(document.querySelectorAll('[data-repo-latest-ver]'));
   if (versionNodes.length) {
     const repos = Array.from(new Set(versionNodes.map((el) => el.getAttribute('data-repo-latest-ver')).filter(Boolean)));
+    const badgeTs = new Map();
+    const badgeLive = new Set();
+
+    const tryApplyBadge = (repo, rel, source) => {
+      if (!rel || !rel.tag) return;
+      if (source === 'manifest' && badgeLive.has(repo)) return;
+      const cur = badgeTs.get(repo);
+      if (!isNewerDate(rel.publishedAt || '', cur || '')) return;
+      badgeTs.set(repo, rel.publishedAt || cur || '');
+      if (source === 'live') badgeLive.add(repo);
+      renderCompactVersion(repo, rel);
+    };
+
+    repos.forEach((repo) => {
+      const stored = readStoredRecord(relStorageKey(repo));
+      if (stored) tryApplyBadge(repo, stored.data, 'cache');
+    });
+
     loadBakedManifest().then((manifest) => {
       if (!manifest || !manifest.apps) return;
       repos.forEach((repo) => {
         const entry = manifest.apps[repo];
-        if (entry && entry.release) applyCompactVersion(repo, entry.release);
+        if (entry && entry.release) tryApplyBadge(repo, entry.release, 'manifest');
       });
     });
+
     repos.forEach((repo) => {
-      fetchLatestRelease(repo).then((rel) => applyCompactVersion(repo, rel));
+      fetchLatestRelease(repo).then((rel) => tryApplyBadge(repo, rel, 'live'));
     });
   }
 })();

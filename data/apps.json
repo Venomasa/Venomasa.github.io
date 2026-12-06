@@ -2,20 +2,31 @@
   "apps": {
     "Frscan": {
       "release": {
-        "tag": "v1.0.0",
-        "publishedAt": "2026-12-06T11:00:34Z",
+        "tag": "v1.1.0",
+        "publishedAt": "2026-12-06T11:38:05Z",
         "dateFormatted": "Dec 6, 2026",
-        "summary": "First public release of Frscan - a fast, offline document scanner for Android with no ads, no accounts, no tracking, and zero INTERNET permission. Document Scanning & Direct Camera: Google ML Kit Document Scanner with automatic fallback and a portrait-locke...",
-        "primaryUrl": "https://github.com/Venomasa/Frscan/releases/download/v1.0.0/Frscan-v1.0.0.apk",
-        "primaryBytes": 2951583,
-        "primarySize": "2.8 MB"
+        "summary": "Summary: Dynamic GitHub Release auto-updater with structured release notes and in-app APK installation. Full-screen Update Page displaying the app emblem, current-to-new version transition, APK size, and structured release notes (shown only when a newer sta...",
+        "primaryUrl": "https://github.com/Venomasa/Frscan/releases/download/v1.1.0/Frscan-v1.1.0.apk",
+        "primaryBytes": 2993407,
+        "primarySize": "2.9 MB"
       },
       "commit": {
-        "sha": "b04411a",
-        "url": "https://github.com/Venomasa/Frscan/commit/b04411aa4c73cb43ab097276975b031e9ac1f406",
-        "message": "Fix README feature icon sizing on GitHub",
-        "date": "2026-12-06T11:11:04Z",
+        "sha": "be32d80",
+        "url": "https://github.com/Venomasa/Frscan/commit/be32d80490a3b09c2eee2ca15271a06a11dfdbe2",
+        "message": "Add full-screen in-app GitHub Release updater (v1.1.0)",
+        "date": "2026-12-06T11:37:35Z",
         "dateFormatted": "Dec 6, 2026"
+      }
+    },
+    "BiometricExcelExporter": {
+      "release": {
+        "tag": "v1.0.0",
+        "publishedAt": "",
+        "dateFormatted": "",
+        "summary": "Standalone Windows release featuring Fox HR dark two-screen interface, subnet device discovery, built-in mock data generator, and automated Windows EXE packaging.",
+        "primaryUrl": "https://github.com/Venomasa/BiometricExcelExporter/releases/latest",
+        "primaryBytes": 0,
+        "primarySize": ""
       }
     },
     "WallpaperStudio": {
@@ -23,7 +34,7 @@
         "tag": "v0.3.7",
         "publishedAt": "2026-05-12T16:23:10Z",
         "dateFormatted": "May 12, 2026",
-        "summary": "[0.3.7] - 2026-05-12 Pexels API integration : All discovery features (Discover tab, Discovery Slideshow, Daily Wallpaper) now support Pexels in addition to Unsplash. Set PEXELSAPIKEY at build time via inject-env.js. Both keys are embedded in build-config.js...",
+        "summary": "[0.3.7] - 2026-05-12 Pexels API integration : All discovery features (Discover tab, Discovery Slideshow, Daily Wallpaper) now support Pexels in addition to Unsplash. Set PEXELS_API_KEY at build time via inject-env.js. Both keys are embedded in build-config....",
         "primaryUrl": "https://github.com/Venomasa/WallpaperStudio/releases/download/v0.3.7/Wallpaper.Studio.Setup.0.3.7.exe",
         "primaryBytes": 74701780,
         "primarySize": "71.2 MB",
