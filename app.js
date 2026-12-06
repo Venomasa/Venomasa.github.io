@@ -273,14 +273,17 @@
   }
 
   /* -----------------------------------------------------------------------
-     7. Automatic GitHub Releases live sync (15-min sessionStorage cache)
-        Updates version badges, direct download links, file sizes, release
-        dates, and What's New text whenever a new GitHub Release ships.
-        Static HTML remains as instant fallback when offline or rate-limited.
+     7. Automatic GitHub Releases & Commits live sync
+        1) Reads baked /data/apps.json immediately (zero rate-limit baseline)
+        2) Refreshes live from GitHub API (10-min sessionStorage cache) so new
+           releases and commits show up right away without waiting for rebuild.
      ----------------------------------------------------------------------- */
-  const REL_TTL = 15 * 60 * 1000;
-  const relCacheKey = (repo) => `venomasa-rel-v1:${repo}`;
-  const inFlight = new Map();
+  const REL_TTL = 10 * 60 * 1000;
+  const relCacheKey = (repo) => `venomasa-rel-v2:${repo}`;
+  const commitCacheKey = (repo) => `venomasa-commit-v1:${repo}`;
+  const inFlightRel = new Map();
+  const inFlightCommit = new Map();
+  let manifestPromise = null;
 
   function formatBytes(bytes) {
     if (typeof bytes !== 'number' || !Number.isFinite(bytes) || bytes <= 0) return '';
@@ -288,7 +291,7 @@
     return `${Math.round(bytes / 1024)} KB`;
   }
 
-  function formatReleaseDate(iso) {
+  function formatIsoDate(iso) {
     if (!iso) return '';
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return '';
@@ -299,8 +302,20 @@
     }).format(d);
   }
 
+  function sanitizeText(str) {
+    return String(str || '')
+      .replace(/\u2014/g, ':')
+      .replace(/offline\x2dfirst/gi, 'offline')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
   function isSafeGitHubDownload(url) {
     return typeof url === 'string' && /^https:\/\/github\.com\/Venomasa\/[^/]+\/releases\//i.test(url);
+  }
+
+  function isSafeGitHubUrl(url) {
+    return typeof url === 'string' && /^https:\/\/github\.com\/Venomasa\//i.test(url);
   }
 
   function pickReleaseAssets(assets) {
@@ -325,19 +340,20 @@
   }
 
   function summarizeReleaseNotes(release) {
+    if (release.summary) return sanitizeText(release.summary);
     const title = (release.name || '').trim();
     const raw = (release.body || '').replace(/\r\n/g, '\n');
     const cleanLines = raw
       .split('\n')
       .map((line) =>
-        line
-          .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-          .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-          .replace(/<[^>]+>/g, '')
-          .replace(/^[\s#>*\-+]+/, '')
-          .replace(/[*_`~]/g, '')
-          .replace(/\u2014/g, ':')
-          .trim()
+        sanitizeText(
+          line
+            .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+            .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+            .replace(/<[^>]+>/g, '')
+            .replace(/^[\s#>*\-+]+/, '')
+            .replace(/[*`~]/g, '')
+        )
       )
       .filter((line) => line.length > 14 && !/^https?:\/\//i.test(line));
 
@@ -345,10 +361,24 @@
       const joined = cleanLines.slice(0, 3).join(' ');
       return joined.length > 260 ? `${joined.slice(0, 257).trim()}...` : joined;
     }
-    if (title && title !== release.tag_name) {
-      return title.replace(/\u2014/g, ':');
+    if (title && title !== release.tag_name && title !== release.tag) {
+      return sanitizeText(title);
     }
     return '';
+  }
+
+  function cleanCommitMessage(msg) {
+    const first = sanitizeText(String(msg || '').split(/\r?\n/)[0]);
+    if (!first) return '';
+    return first.length > 110 ? `${first.slice(0, 107).trim()}...` : first;
+  }
+
+  function loadBakedManifest() {
+    if (manifestPromise) return manifestPromise;
+    manifestPromise = fetch('/data/apps.json', { cache: 'no-cache' })
+      .then((res) => (res.ok ? res.json() : null))
+      .catch(() => null);
+    return manifestPromise;
   }
 
   function fetchLatestRelease(repo) {
@@ -360,7 +390,7 @@
       }
     } catch { /* ignore */ }
 
-    if (inFlight.has(repo)) return inFlight.get(repo);
+    if (inFlightRel.has(repo)) return inFlightRel.get(repo);
 
     const p = fetch(`https://api.github.com/repos/Venomasa/${encodeURIComponent(repo)}/releases/latest`, {
       headers: { Accept: 'application/vnd.github+json' },
@@ -390,101 +420,179 @@
       })
       .catch(() => null);
 
-    inFlight.set(repo, p);
+    inFlightRel.set(repo, p);
     return p;
   }
 
-  /* Hydrate store detail page for <body data-release-repo="..."> */
+  function fetchLatestCommit(repo) {
+    if (!repo) return Promise.resolve(null);
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(commitCacheKey(repo)) || 'null');
+      if (cached && Date.now() - cached.ts < REL_TTL) {
+        return Promise.resolve(cached.data);
+      }
+    } catch { /* ignore */ }
+
+    if (inFlightCommit.has(repo)) return inFlightCommit.get(repo);
+
+    const p = fetch(`https://api.github.com/repos/Venomasa/${encodeURIComponent(repo)}/commits?per_page=1`, {
+      headers: { Accept: 'application/vnd.github+json' },
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((list) => {
+        const c = Array.isArray(list) && list[0] ? list[0] : null;
+        const sha = c && c.sha ? String(c.sha).slice(0, 7) : '';
+        const url = c && isSafeGitHubUrl(c.html_url) ? c.html_url : '';
+        const msg = c && c.commit ? cleanCommitMessage(c.commit.message) : '';
+        const date = c && c.commit && c.commit.committer ? c.commit.committer.date : '';
+        const data = sha && url ? { sha, url, message: msg, date } : null;
+        try {
+          sessionStorage.setItem(commitCacheKey(repo), JSON.stringify({ ts: Date.now(), data }));
+        } catch { /* ignore */ }
+        return data;
+      })
+      .catch(() => null);
+
+    inFlightCommit.set(repo, p);
+    return p;
+  }
+
+  function applyReleaseToStorePage(rel) {
+    if (!rel || !rel.tag) return;
+    const tag = rel.tag;
+    const plainVer = tag.replace(/^v/i, '');
+    const dateStr = rel.dateFormatted || formatIsoDate(rel.publishedAt);
+    const picked = rel.primaryUrl
+      ? {
+          primary: { browser_download_url: rel.primaryUrl, size: rel.primaryBytes || 0 },
+          secondary: rel.secondaryUrl ? { browser_download_url: rel.secondaryUrl, size: rel.secondaryBytes || 0 } : null,
+        }
+      : pickReleaseAssets(rel.assets);
+
+    const primary = picked.primary && isSafeGitHubDownload(picked.primary.browser_download_url) ? picked.primary : null;
+    const secondary = picked.secondary && isSafeGitHubDownload(picked.secondary.browser_download_url) ? picked.secondary : null;
+    const primarySize = rel.primarySize || (primary ? formatBytes(primary.size) : '');
+    const secondarySize = rel.secondarySize || (secondary ? formatBytes(secondary.size) : '');
+
+    document.querySelectorAll('[data-rel-version]').forEach((el) => {
+      el.textContent = tag;
+    });
+    document.querySelectorAll('[data-rel-version-plain]').forEach((el) => {
+      el.textContent = plainVer;
+    });
+    if (dateStr) {
+      document.querySelectorAll('[data-rel-date]').forEach((el) => {
+        el.textContent = dateStr;
+      });
+    }
+    if (primarySize) {
+      document.querySelectorAll('[data-rel-size="primary"]').forEach((el) => {
+        const prefix = el.getAttribute('data-size-prefix') || '';
+        const suffix = el.getAttribute('data-size-suffix') || '';
+        el.textContent = `${prefix}${primarySize}${suffix}`;
+      });
+    }
+    if (secondarySize) {
+      document.querySelectorAll('[data-rel-size="secondary"]').forEach((el) => {
+        el.textContent = secondarySize;
+      });
+    }
+
+    if (primary) {
+      document.querySelectorAll('[data-rel-download="primary"]').forEach((a) => {
+        a.href = primary.browser_download_url;
+        const label = a.querySelector('[data-rel-btn-label]');
+        const prefix = a.getAttribute('data-label-prefix');
+        if (label && prefix) {
+          label.textContent = primarySize ? `${prefix} (${primarySize})` : `${prefix} ${tag}`;
+        }
+      });
+    }
+
+    if (secondary) {
+      document.querySelectorAll('[data-rel-download="secondary"]').forEach((a) => {
+        a.href = secondary.browser_download_url;
+      });
+    }
+
+    document.querySelectorAll('[data-rel-meta]').forEach((el) => {
+      const suffix = el.getAttribute('data-meta-suffix') || '';
+      el.textContent = suffix ? `${tag} \u00B7 ${suffix}` : tag;
+    });
+
+    document.querySelectorAll('[data-rel-whats-new-ver]').forEach((el) => {
+      el.textContent = dateStr ? `Release ${tag} \u00B7 ${dateStr}` : `Release ${tag}`;
+    });
+
+    const summary = summarizeReleaseNotes(rel);
+    if (summary) {
+      document.querySelectorAll('[data-rel-whats-new-body]').forEach((el) => {
+        el.textContent = summary;
+      });
+    }
+  }
+
+  function applyCommitToStorePage(commit) {
+    if (!commit || !commit.sha || !isSafeGitHubUrl(commit.url)) return;
+    const dateStr = commit.dateFormatted || formatIsoDate(commit.date);
+
+    document.querySelectorAll('[data-commit-link]').forEach((a) => {
+      a.href = commit.url;
+      a.textContent = dateStr ? `${commit.sha} \u00B7 ${dateStr}` : commit.sha;
+    });
+
+    document.querySelectorAll('[data-commit-bar]').forEach((bar) => {
+      const link = bar.querySelector('[data-commit-msg-link]');
+      const shaEl = bar.querySelector('[data-commit-sha]');
+      const msgEl = bar.querySelector('[data-commit-msg]');
+      if (link) link.href = commit.url;
+      if (shaEl) shaEl.textContent = commit.sha;
+      if (msgEl) msgEl.textContent = commit.message || '';
+      bar.hidden = false;
+    });
+  }
+
+  function applyCompactVersion(repo, rel) {
+    if (!rel || !rel.tag) return;
+    const picked = rel.primarySize ? null : pickReleaseAssets(rel.assets);
+    const sizeStr = rel.primarySize || (picked && picked.primary ? formatBytes(picked.primary.size) : '');
+    document
+      .querySelectorAll(`[data-repo-latest-ver="${CSS.escape(repo)}"]`)
+      .forEach((el) => {
+        const tpl = el.getAttribute('data-ver-template');
+        if (tpl) {
+          el.textContent = tpl.replace('{ver}', rel.tag).replace('{size}', sizeStr || '');
+        } else {
+          el.textContent = rel.tag;
+        }
+      });
+  }
+
+  /* Hydrate active store detail page (<body data-release-repo="...">) */
   const activeRepo = document.body.getAttribute('data-release-repo');
   if (activeRepo) {
-    fetchLatestRelease(activeRepo).then((rel) => {
-      if (!rel || !rel.tag) return;
-      const tag = rel.tag;
-      const plainVer = tag.replace(/^v/i, '');
-      const dateStr = formatReleaseDate(rel.publishedAt);
-      const { primary, secondary } = pickReleaseAssets(rel.assets);
-      const primarySize = primary ? formatBytes(primary.size) : '';
-      const secondarySize = secondary ? formatBytes(secondary.size) : '';
-
-      document.querySelectorAll('[data-rel-version]').forEach((el) => {
-        el.textContent = tag;
-      });
-      document.querySelectorAll('[data-rel-version-plain]').forEach((el) => {
-        el.textContent = plainVer;
-      });
-      if (dateStr) {
-        document.querySelectorAll('[data-rel-date]').forEach((el) => {
-          el.textContent = dateStr;
-        });
-      }
-      if (primarySize) {
-        document.querySelectorAll('[data-rel-size="primary"]').forEach((el) => {
-          const prefix = el.getAttribute('data-size-prefix') || '';
-          const suffix = el.getAttribute('data-size-suffix') || '';
-          el.textContent = `${prefix}${primarySize}${suffix}`;
-        });
-      }
-      if (secondarySize) {
-        document.querySelectorAll('[data-rel-size="secondary"]').forEach((el) => {
-          el.textContent = secondarySize;
-        });
-      }
-
-      if (primary) {
-        document.querySelectorAll('[data-rel-download="primary"]').forEach((a) => {
-          a.href = primary.browser_download_url;
-          const label = a.querySelector('[data-rel-btn-label]');
-          const prefix = a.getAttribute('data-label-prefix');
-          if (label && prefix) {
-            label.textContent = primarySize ? `${prefix} (${primarySize})` : `${prefix} ${tag}`;
-          }
-        });
-      }
-
-      if (secondary) {
-        document.querySelectorAll('[data-rel-download="secondary"]').forEach((a) => {
-          a.href = secondary.browser_download_url;
-        });
-      }
-
-      document.querySelectorAll('[data-rel-meta]').forEach((el) => {
-        const suffix = el.getAttribute('data-meta-suffix') || '';
-        el.textContent = suffix ? `${tag} \u00B7 ${suffix}` : tag;
-      });
-
-      document.querySelectorAll('[data-rel-whats-new-ver]').forEach((el) => {
-        el.textContent = dateStr ? `Release ${tag} \u00B7 ${dateStr}` : `Release ${tag}`;
-      });
-
-      const summary = summarizeReleaseNotes(rel);
-      if (summary) {
-        document.querySelectorAll('[data-rel-whats-new-body]').forEach((el) => {
-          el.textContent = summary;
-        });
-      }
+    loadBakedManifest().then((manifest) => {
+      const entry = manifest && manifest.apps ? manifest.apps[activeRepo] : null;
+      if (entry && entry.release) applyReleaseToStorePage(entry.release);
+      if (entry && entry.commit) applyCommitToStorePage(entry.commit);
     });
+    fetchLatestRelease(activeRepo).then(applyReleaseToStorePage);
+    fetchLatestCommit(activeRepo).then(applyCommitToStorePage);
   }
 
   /* Hydrate compact version tags across cards, archive, and sidebar links */
   const versionNodes = Array.from(document.querySelectorAll('[data-repo-latest-ver]'));
   if (versionNodes.length) {
     const repos = Array.from(new Set(versionNodes.map((el) => el.getAttribute('data-repo-latest-ver')).filter(Boolean)));
-    repos.forEach((repo) => {
-      fetchLatestRelease(repo).then((rel) => {
-        if (!rel || !rel.tag) return;
-        const { primary } = pickReleaseAssets(rel.assets);
-        const sizeStr = primary ? formatBytes(primary.size) : '';
-        versionNodes
-          .filter((el) => el.getAttribute('data-repo-latest-ver') === repo)
-          .forEach((el) => {
-            const tpl = el.getAttribute('data-ver-template');
-            if (tpl) {
-              el.textContent = tpl.replace('{ver}', rel.tag).replace('{size}', sizeStr || '');
-            } else {
-              el.textContent = rel.tag;
-            }
-          });
+    loadBakedManifest().then((manifest) => {
+      if (!manifest || !manifest.apps) return;
+      repos.forEach((repo) => {
+        const entry = manifest.apps[repo];
+        if (entry && entry.release) applyCompactVersion(repo, entry.release);
       });
+    });
+    repos.forEach((repo) => {
+      fetchLatestRelease(repo).then((rel) => applyCompactVersion(repo, rel));
     });
   }
 })();

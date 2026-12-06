@@ -1,0 +1,82 @@
+{
+  "apps": {
+    "Frscan": {
+      "release": {
+        "tag": "v1.0.0",
+        "publishedAt": "2026-12-06T11:00:34Z",
+        "dateFormatted": "Dec 6, 2026",
+        "summary": "First public release of Frscan - a fast, offline document scanner for Android with no ads, no accounts, no tracking, and zero INTERNET permission. Document Scanning & Direct Camera: Google ML Kit Document Scanner with automatic fallback and a portrait-locke...",
+        "primaryUrl": "https://github.com/Venomasa/Frscan/releases/download/v1.0.0/Frscan-v1.0.0.apk",
+        "primaryBytes": 2951583,
+        "primarySize": "2.8 MB"
+      },
+      "commit": {
+        "sha": "b04411a",
+        "url": "https://github.com/Venomasa/Frscan/commit/b04411aa4c73cb43ab097276975b031e9ac1f406",
+        "message": "Fix README feature icon sizing on GitHub",
+        "date": "2026-12-06T11:11:04Z",
+        "dateFormatted": "Dec 6, 2026"
+      }
+    },
+    "WallpaperStudio": {
+      "release": {
+        "tag": "v0.3.7",
+        "publishedAt": "2026-05-12T16:23:10Z",
+        "dateFormatted": "May 12, 2026",
+        "summary": "[0.3.7] - 2026-05-12 Pexels API integration : All discovery features (Discover tab, Discovery Slideshow, Daily Wallpaper) now support Pexels in addition to Unsplash. Set PEXELSAPIKEY at build time via inject-env.js. Both keys are embedded in build-config.js...",
+        "primaryUrl": "https://github.com/Venomasa/WallpaperStudio/releases/download/v0.3.7/Wallpaper.Studio.Setup.0.3.7.exe",
+        "primaryBytes": 74701780,
+        "primarySize": "71.2 MB",
+        "secondaryUrl": "https://github.com/Venomasa/WallpaperStudio/releases/download/v0.3.7/Wallpaper.Studio.portable.0.3.7.exe",
+        "secondaryBytes": 74538830,
+        "secondarySize": "71.1 MB"
+      },
+      "commit": {
+        "sha": "31078d7",
+        "url": "https://github.com/Venomasa/WallpaperStudio/commit/31078d74768ef7681eec21aecafedf85abedbec2",
+        "message": "Update .gitignore",
+        "date": "2026-05-12T16:31:54Z",
+        "dateFormatted": "May 12, 2026"
+      }
+    },
+    "misaha": {
+      "release": {
+        "tag": "v1.5.0",
+        "publishedAt": "2026-11-03T14:20:39Z",
+        "dateFormatted": "Nov 3, 2026",
+        "summary": "مِسَاحَة (Misaha) : الإصدار v1.5.0 الكبرى تحديث هندسي شامل لتطبيق مِسَاحَة يضيف تجربة رسم متكاملة بنمط أوتوكاد، وحل جذري لمشكلة تعديل وثبات أطوال الأضلاع، وجداول إحداثيات ونمط تعامد دقيق (Offline 100% / Zero Data). 🚀 أبرز الإضافات والتحسينات في هذا الإصدار:",
+        "primaryUrl": "https://github.com/Venomasa/misaha/releases/download/v1.5.0/misaha.apk",
+        "primaryBytes": 198096,
+        "primarySize": "193 KB"
+      },
+      "commit": {
+        "sha": "fd429cf",
+        "url": "https://github.com/Venomasa/misaha/commit/fd429cfbd710a37437fee87439f7e12a7025f097",
+        "message": "Release v1.5.0: AutoCAD Drawing Mode, Chain Shift Edge Stability & Mobile Optimization",
+        "date": "2026-11-03T14:20:04Z",
+        "dateFormatted": "Nov 3, 2026"
+      }
+    },
+    "League-of-Customs": {
+      "release": {
+        "tag": "v0.7.1",
+        "publishedAt": "2026-10-18T10:12:26Z",
+        "dateFormatted": "Oct 18, 2026",
+        "summary": "What's New in v0.7.1 🗺️ Runeterra Universe & Lore Hub Interactive World Map: High-res 2048x2048 pan-and-zoom map with faction crest pins and regional intel for all 14 regions.",
+        "primaryUrl": "https://github.com/Venomasa/League-of-Customs/releases/download/v0.7.1/LeagueOfCustoms-Setup-v0.7.1.exe",
+        "primaryBytes": 18759680,
+        "primarySize": "17.9 MB",
+        "secondaryUrl": "https://github.com/Venomasa/League-of-Customs/releases/download/v0.7.1/LeagueOfCustoms-v0.7.1-Portable.zip",
+        "secondaryBytes": 17976794,
+        "secondarySize": "17.1 MB"
+      },
+      "commit": {
+        "sha": "8cf1ba0",
+        "url": "https://github.com/Venomasa/League-of-Customs/commit/8cf1ba036c2483b3835652dc74a9191e582a5012",
+        "message": "release: v0.7.1 - Runeterra Universe Lore, World Map, Comics Library, Persistent Cache & Offline Architecture",
+        "date": "2026-10-18T10:20:08Z",
+        "dateFormatted": "Oct 18, 2026"
+      }
+    }
+  }
+}

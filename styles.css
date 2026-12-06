@@ -1850,6 +1850,34 @@ img {
   letter-spacing: 0.05em;
 }
 
+.whats-new-commit {
+  margin: 0.85rem 0 0;
+  padding-top: 0.7rem;
+  border-top: var(--border-thin);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.whats-new-commit a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.whats-new-commit a:hover,
+.whats-new-commit a:focus-visible {
+  text-decoration: underline;
+}
+
+.whats-new-commit code {
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
 /* Right Sidebar Info Sheet */
 .store-sidebar {
   display: flex;
@@ -1904,6 +1932,19 @@ img {
   font-weight: 600;
   text-align: right;
   font-variant-numeric: tabular-nums;
+}
+
+.commit-link {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--cyan);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.commit-link:hover,
+.commit-link:focus-visible {
+  text-decoration: underline;
 }
 
 .other-apps-list {
