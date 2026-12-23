@@ -44,8 +44,35 @@
   }
 
   const themeBtn = document.querySelector('[data-theme-toggle]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (themeBtn) {
-    themeBtn.addEventListener('click', toggleTheme);
+    let latestSwitch = null;
+    themeBtn.addEventListener('click', () => {
+      const root = document.documentElement;
+      root.classList.add('is-theming');
+
+      if (!document.startViewTransition || reducedMotion.matches) {
+        toggleTheme();
+        root.getBoundingClientRect(); /* settle colours before transitions return */
+        window.requestAnimationFrame(() => root.classList.remove('is-theming'));
+        return;
+      }
+
+      const box = themeBtn.getBoundingClientRect();
+      const x = box.left + box.width / 2;
+      const y = box.top + box.height / 2;
+      const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      root.style.setProperty('--ink-x', `${x}px`);
+      root.style.setProperty('--ink-y', `${y}px`);
+      root.style.setProperty('--ink-r', `${r}px`);
+
+      const current = document.startViewTransition(toggleTheme);
+      latestSwitch = current;
+      current.ready.catch(() => { /* skipped: the theme still changed */ });
+      current.finished.finally(() => {
+        if (latestSwitch === current) root.classList.remove('is-theming');
+      });
+    });
   }
 
   window.addEventListener('storage', (e) => {
@@ -77,16 +104,16 @@
   }
 
   /* -----------------------------------------------------------------------
-     3. OK Computer avatar interactive speech-bubble note
+     3. Mikhail Tal avatar interactive speech-bubble note
      ----------------------------------------------------------------------- */
   const avatarWrap = document.querySelector('[data-avatar-wrap]');
   const avatarBtn = document.querySelector('[data-avatar-btn]');
   const avatarNote = document.querySelector('[data-avatar-note]');
   if (avatarWrap && avatarBtn && avatarNote) {
     const lines = [
-      'fitter. happier. more productive.',
-      "yes, that's OK Computer.",
-      'no alarms and no surprises.',
+      'sacrifice first. calculate later.',
+      "yes, that's Mikhail Tal.",
+      'take the queen. i dare you.',
     ];
     let idx = 0;
     let hasClicked = false;
@@ -115,12 +142,40 @@
     const notes = [
       'fixing small annoyances with smaller scripts.',
       'building desktop utilities & offline web tools.',
-      'listening to OK Computer while debugging.',
+      'replaying Tal games while debugging.',
     ];
     let sIdx = 0;
     statusBtn.addEventListener('click', () => {
       sIdx = (sIdx + 1) % notes.length;
       statusText.textContent = notes[sIdx];
+      statusText.classList.remove('is-swapping');
+      void statusText.offsetWidth; /* restart the animation on quick clicks */
+      statusText.classList.add('is-swapping');
+    });
+  }
+
+  /* -----------------------------------------------------------------------
+     4b. Peelable SCRAPPY tape (mouse only, so touch scrolling is untouched)
+     ----------------------------------------------------------------------- */
+  const tape = document.querySelector('[data-tape]');
+  if (tape) {
+    const line = tape.parentElement;
+    let start = null;
+
+    tape.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      start = { x: e.clientX, y: e.clientY };
+      tape.setPointerCapture(e.pointerId);
+      line.classList.add('is-peeled');
+    });
+    tape.addEventListener('pointermove', (e) => {
+      if (!start) return;
+      tape.style.translate = `${e.clientX - start.x}px ${e.clientY - start.y}px`;
+    });
+    tape.addEventListener('lostpointercapture', () => {
+      start = null;
+      line.classList.remove('is-peeled');
+      tape.style.translate = '';
     });
   }
 

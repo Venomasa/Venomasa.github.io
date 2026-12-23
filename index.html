@@ -18,6 +18,11 @@
   <meta property="og:description" content="Desktop utilities, offline cadastral tools, and the occasional game-night companion.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://venomasa.github.io/">
+  <meta property="og:image" content="https://venomasa.github.io/assets/og/home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="I build scrappy tools: poster lettering beside a photo of Mikhail Tal and a chess board with a brilliant queen sacrifice">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,7 +79,8 @@
           <span class="proof-note">mostly small</span>
         </span>
         <span class="poster-line poster-line-2">
-          <span class="tape-word">SCRAPPY</span>
+          <span class="under-tape" aria-hidden="true">held together by this tape</span>
+          <span class="tape-word" data-tape>SCRAPPY</span>
         </span>
         <span class="poster-line poster-line-3">
           <a class="outline-cta" href="/work/" aria-label="Tools: view all apps">
@@ -105,9 +111,28 @@
       <div class="bio-col">
         <div class="bio-head">
           <div class="avatar-wrap" data-avatar-wrap>
-            <span class="avatar-note" data-avatar-note role="status" aria-live="polite">fitter. happier. more productive.</span>
+            <span class="avatar-note" data-avatar-note role="status" aria-live="polite">sacrifice first. calculate later.</span>
+            <span class="mini-board" aria-hidden="true">
+              <span class="mini-square"></span>
+              <svg class="mini-king" viewBox="0 0 24 24" fill="#151513" stroke="#fffaf0" stroke-width="1.2" stroke-linejoin="round">
+                <path d="M10.800 1.500h2.400v2h2v2.200h-2v3.800h-2.400V5.700h-2V3.500h2z"/>
+                <path d="M6 17.500c-3.500-3-3.500-8.500.8-9 2.400-.3 4.200 1 5.200 2.700 1-1.700 2.800-3 5.200-2.700 4.300.5 4.300 6 .8 9zM5.500 18.500h13v4h-13z"/>
+              </svg>
+              <svg class="mini-pawn" viewBox="0 0 24 24" fill="#151513" stroke="#fffaf0" stroke-width="1.2" stroke-linejoin="round">
+                <path d="M5 22v-3c3-1.500 4-4 4.300-7H8v-2h1.800a4.300 4.300 0 1 1 4.400 0H16v2h-1.300c.3 3 1.300 5.500 4.300 7v3z"/>
+              </svg>
+              <svg class="mini-queen" viewBox="0 0 24 24" fill="#fffaf0" stroke="#151513" stroke-width="1.700" stroke-linejoin="round">
+                <path d="M5.500 17.500 2.500 7l5 5L8.500 3.500l3.500 7.500 3.500-7.500 1 8.500 5-5-3 10.500zM5.500 18.500h13v4h-13z"/>
+              </svg>
+              <svg class="mini-brilliant" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="12" fill="#26c2a3"/>
+                <path d="M6.200 5h4l-.7 8.500H6.900zM13.800 5h4l-.7 8.500h-2.600z" fill="#fff"/>
+                <circle cx="8.200" cy="17" r="1.900" fill="#fff"/>
+                <circle cx="15.800" cy="17" r="1.900" fill="#fff"/>
+              </svg>
+            </span>
             <button type="button" class="avatar-btn" data-avatar-btn aria-label="Venomasa avatar, click for a note">
-              <img src="/assets/avatar.jpg" width="84" height="84" alt="Radiohead OK Computer album artwork used as Venomasa's avatar">
+              <img src="/assets/avatar.jpg" width="84" height="84" alt="Black and white photo of chess champion Mikhail Tal, used as Venomasa's avatar">
             </button>
           </div>
           <p class="bio-copy">

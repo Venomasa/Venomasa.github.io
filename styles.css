@@ -17,6 +17,28 @@
   }
 }
 
+/* Theme change: new colours spread like ink from the toggle (origin set in app.js) */
+:root.is-theming *,
+:root.is-theming *::before,
+:root.is-theming *::after {
+  transition: none !important;
+}
+
+:root.is-theming::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:root.is-theming::view-transition-new(root) {
+  animation: 520ms cubic-bezier(0.4, 0, 0.2, 1) both ink-spread;
+  mix-blend-mode: normal;
+}
+
+@keyframes ink-spread {
+  from { clip-path: circle(0 at var(--ink-x, 100%) var(--ink-y, 0)); }
+  to { clip-path: circle(var(--ink-r, 150vmax) at var(--ink-x, 100%) var(--ink-y, 0)); }
+}
+
 @keyframes vt-out {
   from { opacity: 1; transform: translateY(0); }
   to { opacity: 0; transform: translateY(-6px); }
@@ -43,7 +65,7 @@
   --stamp-light: #be2d20;
   --card-bone-bg-light: #201f1c;
   --card-bone-ink-light: #f1ece0;
-  --grain-opacity-light: 0.42;
+  --grain-opacity-light: 0.2;
   --scroll-track-light: #e5decb;
   --scroll-thumb-light: #6a6459;
 
@@ -62,7 +84,7 @@
   --stamp-dark: #e65041;
   --card-bone-bg-dark: #dfd7c6;
   --card-bone-ink-dark: #141311;
-  --grain-opacity-dark: 0.52;
+  --grain-opacity-dark: 0.24;
   --scroll-track-dark: #1b1d19;
   --scroll-thumb-dark: #7a7569;
 
@@ -230,14 +252,14 @@ body {
   font-size: 1rem;
   line-height: 1.5;
   overflow-x: clip;
-  transition: background-color 180ms ease, color 180ms ease;
+  isolation: isolate; /* keeps .paper-grain above the body colour, below the content */
 }
 
-/* Tactile newsprint stipple overlay (pre-rendered 128px PNG, zero runtime filter cost) */
+/* Newsprint stipple on the paper only: sits behind text, cards and images (pre-rendered 128px PNG) */
 .paper-grain {
   position: fixed;
   inset: 0;
-  z-index: 900;
+  z-index: -1;
   pointer-events: none;
   background-image: url("/assets/grain.png");
   background-repeat: repeat;
@@ -574,6 +596,53 @@ img {
   box-shadow: 5px 5px 0 var(--ink);
 }
 
+/* The tape can be peeled with a mouse; it springs back when released */
+.tape-word {
+  position: relative;
+  transition: translate 620ms cubic-bezier(0.3, 1.55, 0.45, 1), rotate 620ms cubic-bezier(0.3, 1.55, 0.45, 1);
+}
+
+.under-tape {
+  position: absolute;
+  inset: 0.06em 0.05em 0.04em 0.04em;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--muted);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.05rem, 2vw, 1.65rem);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: lowercase;
+  color: var(--muted);
+  transform: rotate(-1.5deg);
+  visibility: hidden;
+  transition: visibility 0s 620ms;
+}
+
+.poster-line-2.is-peeled {
+  z-index: 10;
+}
+
+.poster-line-2.is-peeled .under-tape {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.poster-line-2.is-peeled .tape-word {
+  cursor: grabbing;
+  rotate: 4deg;
+  transition: rotate 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tape-word {
+    cursor: grab;
+    user-select: none;
+  }
+}
+
 /* Line 3: TOOLS. hollow outline using paint-order so variable-font joins never show */
 .poster-line-3 {
   margin-left: clamp(2.1rem, 9vw, 8.2rem);
@@ -669,10 +738,85 @@ img {
   gap: 1.05rem;
 }
 
-/* Tilted OK Computer Avatar with interactive speech-bubble note */
+/* Tilted avatar with interactive speech-bubble note */
 .avatar-wrap {
   position: relative;
   flex-shrink: 0;
+}
+
+/* A 4x4 board slides out from behind Tal: the queen takes the pawn right next to the king, and it is brilliant */
+.mini-board {
+  --peek: -2.1rem;
+  --file: 0; /* the file the sacrifice happens on */
+  position: absolute;
+  inset: 0;
+  isolation: isolate; /* pieces never stack above the photo */
+  background: repeating-conic-gradient(#116e47 0 25%, #f0eadc 0 50%) 0 0 / 50% 50%;
+  box-shadow: 0 0 0 1.5px var(--ink);
+  transform: scale(0.9); /* fully hidden behind the tilted photo at rest */
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mini-board > * {
+  position: absolute;
+  left: calc(var(--file) * 25%);
+  top: 25%;
+  width: 25%;
+  height: 25%;
+  overflow: visible;
+}
+
+.mini-board .mini-king { top: 0; }
+.mini-board .mini-queen { top: 75%; }
+
+.mini-square {
+  background: #26c2a3;
+  opacity: 0;
+}
+
+.mini-board .mini-brilliant {
+  left: calc(var(--file) * 25% + 18%);
+  top: 16%;
+  width: 17%;
+  height: 17%;
+  opacity: 0;
+}
+
+.avatar-wrap:is(:hover, :focus-within, [data-pinned="true"]) .mini-board {
+  transform: translateX(var(--peek));
+}
+
+.avatar-wrap:is(:hover, :focus-within, [data-pinned="true"]) .mini-queen {
+  animation: queen-takes 420ms 520ms cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+
+.avatar-wrap:is(:hover, :focus-within, [data-pinned="true"]) .mini-pawn {
+  animation: pawn-falls 160ms 800ms ease-in both;
+}
+
+.avatar-wrap:is(:hover, :focus-within, [data-pinned="true"]) .mini-square {
+  animation: square-lights 160ms 920ms ease-out both;
+}
+
+.avatar-wrap:is(:hover, :focus-within, [data-pinned="true"]) .mini-brilliant {
+  animation: brilliant-pops 380ms 1020ms cubic-bezier(0.3, 1.8, 0.5, 1) both;
+}
+
+@keyframes queen-takes {
+  to { transform: translateY(-200%); }
+}
+
+@keyframes pawn-falls {
+  to { opacity: 0; transform: scale(0.5); }
+}
+
+@keyframes square-lights {
+  to { opacity: 0.75; }
+}
+
+@keyframes brilliant-pops {
+  from { opacity: 0; transform: scale(0); }
+  to { opacity: 1; transform: scale(1); }
 }
 
 .avatar-btn {
@@ -817,6 +961,14 @@ img {
 
 .spec-status-btn:hover .spec-cycle-hint {
   color: var(--signal-text);
+}
+
+.spec-val.is-swapping {
+  animation: note-swap 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes note-swap {
+  from { opacity: 0; transform: translateY(7px); }
 }
 
 .spec-cycle-hint {
@@ -970,11 +1122,15 @@ img {
   text-decoration: none;
   background: var(--card-bg);
   color: var(--card-ink);
-  transition: filter 160ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.project-card:hover {
-  filter: brightness(1.06);
+/* Lift the card off the ink grid: the slot underneath reads as its hard shadow */
+@media (hover: hover) {
+  .project-card:hover {
+    transform: translate(-6px, -6px);
+    z-index: 3;
+  }
 }
 
 .project-card:focus-visible {
@@ -1122,6 +1278,16 @@ img {
   border: 2px solid color-mix(in srgb, var(--card-ink) 85%, transparent);
   background: rgba(0, 0, 0, 0.2);
   flex-shrink: 0;
+}
+
+.card-app-icon,
+.archive-card-head img {
+  transition: rotate 260ms cubic-bezier(0.3, 1.55, 0.45, 1);
+}
+
+.project-card:hover .card-app-icon,
+.archive-card:hover .archive-card-head img {
+  rotate: -5deg;
 }
 
 .card-app-row .card-title {
@@ -2089,6 +2255,22 @@ img {
     display: none;
   }
 
+  /* No gutter on the left here: the board opens to the right and the copy makes room */
+  .mini-board {
+    --peek: 3rem;
+    --file: 2;
+  }
+
+  .bio-copy {
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .avatar-wrap:hover + .bio-copy,
+  .avatar-wrap:focus-within + .bio-copy,
+  .avatar-wrap[data-pinned="true"] + .bio-copy {
+    transform: translateX(3rem);
+  }
+
   .bio-col {
     max-width: 34rem;
     padding-top: 1.25rem;
@@ -2192,6 +2374,11 @@ img {
   .bio-head {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  /* Copy stacks below the avatar here, so it has no reason to move */
+  .avatar-wrap:is(:hover, :focus-within, [data-pinned="true"]) + .bio-copy {
+    transform: none;
   }
 
   .spec-grid {

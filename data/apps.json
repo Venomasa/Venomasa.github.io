@@ -2,20 +2,20 @@
   "apps": {
     "Frscan": {
       "release": {
-        "tag": "v1.1.0",
-        "publishedAt": "2026-12-06T11:38:05Z",
-        "dateFormatted": "Dec 6, 2026",
-        "summary": "Summary: Dynamic GitHub Release auto-updater with structured release notes and in-app APK installation. Full-screen Update Page displaying the app emblem, current-to-new version transition, APK size, and structured release notes (shown only when a newer sta...",
-        "primaryUrl": "https://github.com/Venomasa/Frscan/releases/download/v1.1.0/Frscan-v1.1.0.apk",
-        "primaryBytes": 2993407,
-        "primarySize": "2.9 MB"
+        "tag": "v2.0.0",
+        "publishedAt": "2026-12-17T09:35:53Z",
+        "dateFormatted": "Dec 17, 2026",
+        "summary": "Summary: Offline full-text Arabic and English search, document tags, AES-256 encrypted backups, expanded PDF/PNG/ZIP exports, drag-to-reorder pages, editor zoom and redo, 50% storage savings, and a smaller APK. Offline full-text search across indexed pages...",
+        "primaryUrl": "https://github.com/Venomasa/Frscan/releases/download/v2.0.0/Frscan-v2.0.0.apk",
+        "primaryBytes": 11927761,
+        "primarySize": "11.4 MB"
       },
       "commit": {
-        "sha": "be32d80",
-        "url": "https://github.com/Venomasa/Frscan/commit/be32d80490a3b09c2eee2ca15271a06a11dfdbe2",
-        "message": "Add full-screen in-app GitHub Release updater (v1.1.0)",
-        "date": "2026-12-06T11:37:35Z",
-        "dateFormatted": "Dec 6, 2026"
+        "sha": "9add09c",
+        "url": "https://github.com/Venomasa/Frscan/commit/9add09c94297eace54e0e121192b17b1ad621612",
+        "message": "Offline Arabic FTS4 search, tags, AES-256 encrypted backups, PNG/ZIP/2-up exports, drag reorder, editor zoo...",
+        "date": "2026-12-17T09:31:45Z",
+        "dateFormatted": "Dec 17, 2026"
       }
     },
     "BiometricExcelExporter": {
@@ -70,23 +70,23 @@
     },
     "League-of-Customs": {
       "release": {
-        "tag": "v0.7.1",
-        "publishedAt": "2026-10-18T10:12:26Z",
-        "dateFormatted": "Oct 18, 2026",
-        "summary": "What's New in v0.7.1 🗺️ Runeterra Universe & Lore Hub Interactive World Map: High-res 2048x2048 pan-and-zoom map with faction crest pins and regional intel for all 14 regions.",
-        "primaryUrl": "https://github.com/Venomasa/League-of-Customs/releases/download/v0.7.1/LeagueOfCustoms-Setup-v0.7.1.exe",
-        "primaryBytes": 18759680,
-        "primarySize": "17.9 MB",
-        "secondaryUrl": "https://github.com/Venomasa/League-of-Customs/releases/download/v0.7.1/LeagueOfCustoms-v0.7.1-Portable.zip",
-        "secondaryBytes": 17976794,
-        "secondarySize": "17.1 MB"
+        "tag": "v0.8.7",
+        "publishedAt": "2026-12-23T08:35:27Z",
+        "dateFormatted": "Dec 23, 2026",
+        "summary": "Installer: LeagueOfCustoms-Setup-v0.8.7.exe (Windows 10/11) Portable: LeagueOfCustoms-v0.8.7-Portable.zip The exe is not code-signed yet, so Windows SmartScreen may warn: choose \"More info\" then \"Run anyway\". Installed copies of v0.7.x and later update them...",
+        "primaryUrl": "https://github.com/Venomasa/League-of-Customs/releases/download/v0.8.7/LeagueOfCustoms-Setup-v0.8.7.exe",
+        "primaryBytes": 19436544,
+        "primarySize": "18.5 MB",
+        "secondaryUrl": "https://github.com/Venomasa/League-of-Customs/releases/download/v0.8.7/LeagueOfCustoms-v0.8.7-Portable.zip",
+        "secondaryBytes": 18752702,
+        "secondarySize": "17.9 MB"
       },
       "commit": {
-        "sha": "8cf1ba0",
-        "url": "https://github.com/Venomasa/League-of-Customs/commit/8cf1ba036c2483b3835652dc74a9191e582a5012",
-        "message": "release: v0.7.1 - Runeterra Universe Lore, World Map, Comics Library, Persistent Cache & Offline Architecture",
-        "date": "2026-10-18T10:20:08Z",
-        "dateFormatted": "Oct 18, 2026"
+        "sha": "3437f74",
+        "url": "https://github.com/Venomasa/League-of-Customs/commit/3437f74fe988da7d45967a81737bf6708a7998a7",
+        "message": "release: v0.8.7",
+        "date": "2026-12-23T08:32:01Z",
+        "dateFormatted": "Dec 23, 2026"
       }
     }
   }
