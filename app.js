@@ -113,6 +113,7 @@
     const lines = [
       'sacrifice first. calculate later.',
       "yes, that's Mikhail Tal.",
+      'Tal vs Smyslov, 1959. 19.Qxf7!!',
       'take the queen. i dare you.',
     ];
     let idx = 0;

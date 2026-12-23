@@ -744,74 +744,65 @@ img {
   flex-shrink: 0;
 }
 
-/* A 4x4 board slides out from behind Tal: the queen takes the pawn right next to the king, and it is brilliant */
+/* Tal vs Smyslov, Candidates 1959: the e5-h8 corner slides out from behind the photo and 19.Qxf7!! is played */
 .mini-board {
-  --peek: -2.1rem;
-  --file: 0; /* the file the sacrifice happens on */
+  --out: translate(calc(-116% - 4px), 16%) scale(1.32); /* grows as it opens so the pieces read */
   position: absolute;
   inset: 0;
-  isolation: isolate; /* pieces never stack above the photo */
-  background: repeating-conic-gradient(#116e47 0 25%, #f0eadc 0 50%) 0 0 / 50% 50%;
-  box-shadow: 0 0 0 1.5px var(--ink);
-  transform: scale(0.9); /* fully hidden behind the tilted photo at rest */
-  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.mini-board > * {
-  position: absolute;
-  left: calc(var(--file) * 25%);
-  top: 25%;
-  width: 25%;
-  height: 25%;
+  width: 100%;
+  height: 100%;
   overflow: visible;
+  background: repeating-conic-gradient(#116e47 0 25%, #f0eadc 0 50%) 0 0 / 50% 50%;
+  box-shadow: 0 0 0 2px var(--ink);
+  transform: scale(0.9); /* fully hidden behind the tilted photo at rest */
+  transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.mini-board .mini-king { top: 0; }
-.mini-board .mini-queen { top: 75%; }
-
-.mini-square {
-  background: #26c2a3;
+.mini-from,
+.mini-square,
+.mini-brilliant {
   opacity: 0;
 }
 
-.mini-board .mini-brilliant {
-  left: calc(var(--file) * 25% + 18%);
-  top: 16%;
-  width: 17%;
-  height: 17%;
-  opacity: 0;
+.mini-brilliant {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 .avatar-wrap:is(:hover, :focus-within, [data-pinned="true"]) .mini-board {
-  transform: translateX(var(--peek));
+  transform: var(--out);
 }
 
 .avatar-wrap:is(:hover, :focus-within, [data-pinned="true"]) .mini-queen {
-  animation: queen-takes 420ms 520ms cubic-bezier(0.45, 0, 0.2, 1) both;
+  animation: queen-takes 460ms 620ms cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+
+.avatar-wrap:is(:hover, :focus-within, [data-pinned="true"]) .mini-from {
+  animation: square-lights 160ms 640ms ease-out both;
 }
 
 .avatar-wrap:is(:hover, :focus-within, [data-pinned="true"]) .mini-pawn {
-  animation: pawn-falls 160ms 800ms ease-in both;
+  animation: pawn-falls 140ms 960ms ease-in both;
 }
 
 .avatar-wrap:is(:hover, :focus-within, [data-pinned="true"]) .mini-square {
-  animation: square-lights 160ms 920ms ease-out both;
+  animation: square-lights 160ms 1060ms ease-out both;
 }
 
 .avatar-wrap:is(:hover, :focus-within, [data-pinned="true"]) .mini-brilliant {
-  animation: brilliant-pops 380ms 1020ms cubic-bezier(0.3, 1.8, 0.5, 1) both;
+  animation: brilliant-pops 380ms 1160ms cubic-bezier(0.3, 1.8, 0.5, 1) both;
 }
 
 @keyframes queen-takes {
-  to { transform: translateY(-200%); }
+  to { transform: translate(-48px, -48px); } /* h5 to f7, in board units */
 }
 
 @keyframes pawn-falls {
-  to { opacity: 0; transform: scale(0.5); }
+  to { opacity: 0; }
 }
 
 @keyframes square-lights {
-  to { opacity: 0.75; }
+  to { opacity: 0.7; }
 }
 
 @keyframes brilliant-pops {
@@ -2257,8 +2248,7 @@ img {
 
   /* No gutter on the left here: the board opens to the right and the copy makes room */
   .mini-board {
-    --peek: 3rem;
-    --file: 2;
+    --out: translateX(calc(100% + 8px));
   }
 
   .bio-copy {
@@ -2268,7 +2258,7 @@ img {
   .avatar-wrap:hover + .bio-copy,
   .avatar-wrap:focus-within + .bio-copy,
   .avatar-wrap[data-pinned="true"] + .bio-copy {
-    transform: translateX(3rem);
+    transform: translateX(5.8rem);
   }
 
   .bio-col {
