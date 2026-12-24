@@ -329,14 +329,15 @@
   }
 
   /* -----------------------------------------------------------------------
-     7. Automatic GitHub Releases & Commits live sync (ETag on every load)
+     7. Automatic GitHub Releases & Commits live sync
         1) Instant 0ms paint from localStorage (never caches null/errors)
         2) Fallback baseline from /data/apps.json (never overwrites newer data)
-        3) Conditional GET on every page load using If-None-Match ETag (304 Not
-           Modified costs 0 GitHub rate-limit quota; 200 OK updates immediately)
+        3) Conditional GET with If-None-Match ETag, at most once per repo every
+           10 minutes: GitHub allows 60 requests an hour without sign-in
      ----------------------------------------------------------------------- */
   const relStorageKey = (repo) => `venomasa-rel-etag-v3:${repo}`;
   const commitStorageKey = (repo) => `venomasa-commit-etag-v3:${repo}`;
+  const LIVE_CHECK_MS = 10 * 60 * 1000;
   const inFlightRel = new Map();
   const inFlightCommit = new Map();
   const appliedReleaseTs = new Map();
@@ -404,7 +405,7 @@
   function writeStoredRecord(key, etag, data) {
     if (!data) return;
     try {
-      localStorage.setItem(key, JSON.stringify({ etag: etag || '', data }));
+      localStorage.setItem(key, JSON.stringify({ etag: etag || '', data, checkedAt: Date.now() }));
     } catch { /* ignore */ }
   }
 
@@ -473,6 +474,9 @@
 
   function fetchGitHubWithEtag(url, storageKey, transform) {
     const stored = readStoredRecord(storageKey);
+    /* Checked a moment ago: the stored copy and the manifest are already on the page */
+    const age = stored && stored.checkedAt ? Date.now() - stored.checkedAt : -1;
+    if (age >= 0 && age < LIVE_CHECK_MS) return Promise.resolve(null);
     const headers = { Accept: 'application/vnd.github+json' };
     if (stored && stored.etag) {
       headers['If-None-Match'] = stored.etag;
@@ -481,6 +485,7 @@
     return fetch(url, { cache: 'no-store', headers })
       .then((res) => {
         if (res.status === 304 && stored && stored.data) {
+          writeStoredRecord(storageKey, stored.etag, stored.data);
           return stored.data;
         }
         if (!res.ok) return null;
