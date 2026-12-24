@@ -77,22 +77,22 @@
     },
     "League-of-Customs": {
       "release": {
-        "tag": "v0.9.4",
-        "publishedAt": "2026-12-24T15:55:21Z",
+        "tag": "v0.9.5",
+        "publishedAt": "2026-12-24T22:51:52Z",
         "dateFormatted": "Dec 24, 2026",
-        "summary": "Installer: LeagueOfCustoms-Setup-v0.9.4.exe (Windows 10/11) Portable: LeagueOfCustoms-v0.9.4-Portable.zip The exe is not code-signed yet, so Windows SmartScreen may warn: choose \"More info\" then \"Run anyway\". Installed copies of v0.7.x and later update them...",
-        "primaryUrl": "https://github.com/Venomasa/League-of-Customs/releases/download/v0.9.4/LeagueOfCustoms-Setup-v0.9.4.exe",
-        "primaryBytes": 19665920,
+        "summary": "Installer: LeagueOfCustoms-Setup-v0.9.5.exe (Windows 10/11) Portable: LeagueOfCustoms-v0.9.5-Portable.zip The exe is not code-signed yet, so Windows SmartScreen may warn: choose \"More info\" then \"Run anyway\". Installed copies of v0.7.x and later update them...",
+        "primaryUrl": "https://github.com/Venomasa/League-of-Customs/releases/download/v0.9.5/LeagueOfCustoms-Setup-v0.9.5.exe",
+        "primaryBytes": 19688960,
         "primarySize": "18.8 MB",
-        "secondaryUrl": "https://github.com/Venomasa/League-of-Customs/releases/download/v0.9.4/LeagueOfCustoms-v0.9.4-Portable.zip",
-        "secondaryBytes": 19004492,
+        "secondaryUrl": "https://github.com/Venomasa/League-of-Customs/releases/download/v0.9.5/LeagueOfCustoms-v0.9.5-Portable.zip",
+        "secondaryBytes": 19030742,
         "secondarySize": "18.1 MB"
       },
       "commit": {
-        "sha": "93cb34c",
-        "url": "https://github.com/Venomasa/League-of-Customs/commit/93cb34c222c322f0cd042673da52cca61a08e40c",
-        "message": "release: v0.9.4",
-        "date": "2026-12-24T15:51:29Z",
+        "sha": "a68ecc7",
+        "url": "https://github.com/Venomasa/League-of-Customs/commit/a68ecc7f4b2d665f68d62f72a42a4adffec1a9c4",
+        "message": "release: v0.9.5",
+        "date": "2026-12-24T22:47:45Z",
         "dateFormatted": "Dec 24, 2026"
       }
     }
